@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiteGuard Web — Criação de sites profissionais</title>
+<meta name="description" content="Veja exemplos interativos de sites que a SiteGuard Web cria: lojas, vídeos, delivery, agendamento e muito mais. Preço justo e entrega em até 1 semana.">
+<meta name="theme-color" content="#07061a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SiteGuard Web">
+<meta property="og:title" content="SiteGuard Web — Criação de sites profissionais">
+<meta property="og:description" content="Veja exemplos interativos de sites: lojas, vídeos, delivery, agendamento e muito mais. Preço justo e entrega em até 1 semana.">
+<meta property="og:url" content="https://joaquim738.github.io/">
+<meta property="og:image" content="https://joaquim738.github.io/assets/img/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/tour.css">
+<link rel="stylesheet" href="assets/css/mocks.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/pages2.css">
+<link rel="stylesheet" href="assets/css/pages3.css">
+</head>
+<!-- WhatsApp: coloque seu número em data-whatsapp (só números, com 55 + DDD). Ex.: data-whatsapp="5511912345678" -->
+<body data-whatsapp="5596981296741">
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="lg-v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="lg-o" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+</defs>
+<symbol id="logo" viewBox="0 0 120 100">
+<path d="M84 17c16-7 30-6 31 2 1 6-6 15-19 23" fill="none" stroke="url(#lg-o)" stroke-width="5" stroke-linecap="round"/>
+<rect x="11" y="17" width="78" height="60" rx="11" fill="#141030" stroke="#3a3270" stroke-width="2"/>
+<circle cx="23" cy="29" r="3.2" fill="#a855f7"/><circle cx="32.5" cy="29" r="3.2" fill="#c4b5fd"/><circle cx="42" cy="29" r="3.2" fill="#ede9fe"/>
+<rect x="18.5" y="37.5" width="63" height="33" rx="5" fill="#1b1540" stroke="#e9e3ff" stroke-width="3"/>
+<rect x="24" y="43" width="20" height="15" rx="2.5" fill="#8b5cf6"/>
+<path d="M25 57l6-7 4 4 3-3 5 6z" fill="#ddd0ff"/><circle cx="39.5" cy="47" r="2" fill="#f1ebff"/>
+<rect x="48" y="44" width="18" height="3" rx="1.5" fill="#cbbff7"/><rect x="48" y="50" width="18" height="3" rx="1.5" fill="#cbbff7"/><rect x="48" y="56" width="13" height="3" rx="1.5" fill="#cbbff7"/>
+<rect x="24" y="62" width="27" height="4.5" rx="2.25" fill="#8b5cf6"/>
+<path d="M15 58C2 69 5 85 32 87c22 1.6 50-6 69-20" fill="none" stroke="url(#lg-o)" stroke-width="5" stroke-linecap="round"/>
+<path d="M90 40l18 6.5v12.8c0 12.7-7.6 20.6-18 24.7-10.4-4.1-18-12-18-24.7V46.5z" fill="#170f36" stroke="url(#lg-v)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M85 61v-4.2a5 5 0 0 1 10 0V61" fill="none" stroke="#f4f0ff" stroke-width="3"/>
+<rect x="82" y="60" width="16" height="13" rx="3" fill="#f4f0ff"/>
+<circle cx="90" cy="65.3" r="2" fill="#170f36"/><rect x="89" y="65.5" width="2" height="4.5" rx="1" fill="#170f36"/>
+</symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="M16.5 10l5-3v10l-5-3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5A4.5 4.5 0 0 1 6.6 9.5a6 6 0 0 1 11.3 1.2A3.9 3.9 0 0 1 17.5 18.5"/><path d="M12 12.5v7M9.2 15.2L12 12.5l2.8 2.7"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.9c0 4.6-3.2 7.9-7.5 9.3-4.3-1.4-7.5-4.7-7.5-9.3V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M20 4.5L8.3 15.3M14.6 14.4L20 19.5M8.3 8.7l3.4 3.1"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.8-4.8L6.5 19.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.2C1.5 7.3 3.7 4.5 7 4.5c2 0 3.4 1 5 3 1.6-2 3-3 5-3 3.3 0 5.5 2.8 4.2 6.3C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.6l-1.2 1.2"/><path d="M14 10.5a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.6l1.2-1.2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.5 3 3 5-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 5.3a3.3 3.3 0 0 1 0 6.4M17.5 14a6 6 0 0 1 3.5 5.5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5v8h14v-8M12 8v12.5"/><path d="M12 8C10.5 4.5 7 4.3 7 6.3 7 7.6 9 8 12 8zm0 0c1.5-3.5 5-3.7 5-1.7C17 7.6 15 8 12 8z"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 11A7.5 7.5 0 0 0 6 7.2M4.5 4v4h4M4.5 13A7.5 7.5 0 0 0 18 16.8M19.5 20v-4h-4"/></symbol>
+<symbol id="i-refund" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M12 8.2v7.6M14.2 9.8c-.3-.7-1.1-1.1-2.2-1.1-1.3 0-2.2.6-2.2 1.5s.9 1.3 2.2 1.6 2.2.7 2.2 1.6-.9 1.6-2.2 1.6c-1.1 0-1.9-.4-2.2-1.1"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+<symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11.5V5.2a1.7 1.7 0 0 1 3.4 0v5.3"/><path d="M12.4 10.2V9a1.7 1.7 0 0 1 3.4 0v1.6"/><path d="M15.8 10.6a1.7 1.7 0 0 1 3.4 0v3.4a6.5 6.5 0 0 1-6.5 6.5h-.9a6.5 6.5 0 0 1-5.2-2.6l-2.4-3.3a1.7 1.7 0 0 1 2.7-2l1.1 1.4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10.5-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5.5L6.5 9H3.5v6h3l4.5 3.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2H19a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l.8 12.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L18 7M9 7V4.5h6V7"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M20.5 7.5L12 3 3.5 7.5v9L12 21l8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c2.4-3.4 5.6-5.3 9-5.3 2.8 0 4.8 2 6 5.3-1.2 3.3-3.2 5.3-6 5.3-3.4 0-6.6-1.9-9-5.3z"/><path d="M6.5 12L2.5 8.5v7z"/><circle cx="17" cy="11" r=".8" fill="currentColor"/></symbol>
+<symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11c-2.8 0-5.5 3.4-5.5 5.8 0 1.6 1.4 2.5 2.9 2L12 18l2.6.8c1.5.5 2.9-.4 2.9-2 0-2.4-2.7-5.8-5.5-5.8z"/></symbol>
+<symbol id="i-pizza" viewBox="0 0 24 24"><path d="M4 5.5c5.3-2 10.7-2 16 0L12 21z"/><path d="M5.2 8.4c4.5-1.4 9.1-1.4 13.6 0"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="12.5" r="1"/><circle cx="12" cy="16" r=".9"/></symbol>
+<symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5.5"/><path d="M9.5 3.5h5l1.5 2-4 4-4-4z"/></symbol>
+<symbol id="i-cat" viewBox="0 0 24 24"><path d="M5 10V4l4 3h6l4-3v6a7 7 0 0 1-14 0z"/><circle cx="9.5" cy="11" r=".8" fill="currentColor"/><circle cx="14.5" cy="11" r=".8" fill="currentColor"/><path d="M11 14h2l-1 1z"/></symbol>
+<symbol id="i-drawer" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 12h17M10 8h4M10 16h4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5h16M5 20.5v-6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6.5"/><path d="M5 16c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8.5"/><path d="M12 4.5c.8 1 .8 2 0 3-.8-1-.8-2 0-3z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.2 0 1.9-.8 1.9-1.8 0-1.2-1-1.6-1-2.8 0-1 .8-1.7 1.8-1.7h2.3a3.5 3.5 0 0 0 3.5-3.5c0-4-3.8-7.2-8.5-7.2z"/><circle cx="7.8" cy="11.2" r="1.3"/><circle cx="10.6" cy="7.3" r="1.3"/><circle cx="15.1" cy="7.6" r="1.3"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.8a5 5 0 0 0-4.3 7L4.1 17a2 2 0 0 0 2.8 2.8l6.2-6.1a5 5 0 0 0 7-4.3l-3 3-2.8-.6-.6-2.8 3-3a5 5 0 0 0-2.2-.2z"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 10h19M6 15h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a12 12 0 0 0 6.8 6.8L16 14l4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21a6.5 6.5 0 0 0 6.5-6.5c0-4-3-6-4.2-9.5-1.8 2-2.3 3.8-2.3 5.5-1.2-.8-2-2-2.2-3.4C7.3 9.2 5.5 11.4 5.5 14.5A6.5 6.5 0 0 0 12 21z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 9-5 14-12 14H5z"/><path d="M5 19c3-4 6-6.5 10-8.5"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 7.5C6.5 8.5 5 10.8 5 14v3.5h4.5V13H7.2c.2-1.8 1.1-3 2.8-3.7zM18.5 7.5c-3 1-4.5 3.3-4.5 6.5v3.5h4.5V13h-2.3c.2-1.8 1.1-3 2.8-3.7z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.6M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18v2M18 14h2"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 10.5V20h15v-9.5M3.5 9.5l1.8-5h13.4l1.8 5a2.6 2.6 0 0 1-5.1.5 2.6 2.6 0 0 1-5 0 2.6 2.6 0 0 1-5 0 2.6 2.6 0 0 1-1.9-.5zM10 20v-5h4v5"/></symbol>
+<!-- logo da marca fictícia Brisa Açaí: as cores vêm de --b1 (principal), --b2 (destaque), --b3 (claro) e --b4 (escuro) -->
+<symbol id="s-brisa" viewBox="0 0 64 64">
+<path d="M40 17c3-8 11-12 19-11-1 8-7 14-15 14z" style="fill:var(--b2)"/>
+<path d="M42 18c4-4 8-6.5 13-8.5" fill="none" style="stroke:var(--b3)" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+<path d="M10 31c1-9 10-15 22-15s21 6 22 15z" style="fill:var(--b4)"/>
+<circle cx="22" cy="24.5" r="3.2" style="fill:var(--b2)"/><circle cx="31" cy="21" r="2.6" style="fill:var(--b3)"/><circle cx="40" cy="25" r="3" style="fill:var(--b2)"/>
+<path d="M6 31h52c0 14-11.6 25-26 25S6 45 6 31z" style="fill:var(--b1)"/>
+<path d="M15 41c4 3 8 3 12 0s8-3 12 0 8 3 10 1" fill="none" style="stroke:var(--bw, var(--b3))" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="s-bag" viewBox="0 0 120 140">
+<ellipse cx="60" cy="133" rx="42" ry="5" fill="#000" opacity=".16"/>
+<path d="M30 8h60v14H30z" style="fill:var(--bag)"/>
+<path d="M30 8h60v4H30z" fill="#fff" opacity=".2"/>
+<path d="M27 20h66l7 104a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" style="fill:var(--bag)"/>
+<path d="M27 20h66l1 10H26z" fill="#000" opacity=".14"/>
+<rect x="34" y="52" width="52" height="58" rx="7" style="fill:var(--lab)"/>
+<path d="M60 62c-8 4-8 15 0 19 8-4 8-15 0-19z" style="fill:var(--bag)"/>
+<path d="M60 63c-3 5-3 12 0 17" fill="none" style="stroke:var(--lab)" stroke-width="2" stroke-linecap="round"/>
+<rect x="43" y="88" width="34" height="4" rx="2" fill="#000" opacity=".55"/>
+<rect x="47" y="96" width="26" height="3" rx="1.5" fill="#000" opacity=".25"/>
+<path d="M31 26l-3 96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".16"/>
+</symbol>
+<symbol id="s-pizza" viewBox="0 0 100 100">
+<ellipse cx="50" cy="93" rx="38" ry="5" fill="#000" opacity=".14"/>
+<circle cx="50" cy="48" r="42" fill="#dc9a4f"/>
+<circle cx="50" cy="48" r="41" fill="none" stroke="#b97934" stroke-width="2"/>
+<circle cx="50" cy="48" r="34.5" fill="#cf3b2a"/>
+<path d="M50 17c10 2 21 6 26 15s3 21-3 29-17 12-27 11-20-6-25-15-3-22 4-30S40 15 50 17z" fill="#f6dc9a"/>
+<g style="fill:var(--t1)"><circle cx="38" cy="34" r="5"/><circle cx="62" cy="31" r="5"/><circle cx="66" cy="55" r="5"/><circle cx="44" cy="62" r="5"/><circle cx="30" cy="50" r="4"/><circle cx="54" cy="46" r="4"/></g>
+<g style="fill:var(--t2)"><ellipse cx="50" cy="27" rx="4.5" ry="2.4" transform="rotate(-30 50 27)"/><ellipse cx="72" cy="42" rx="4.5" ry="2.4" transform="rotate(40 72 42)"/><ellipse cx="33" cy="66" rx="4.5" ry="2.4" transform="rotate(20 33 66)"/><ellipse cx="58" cy="67" rx="4.5" ry="2.4" transform="rotate(-50 58 67)"/></g>
+<path d="M20 30a36 36 0 0 1 20-14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none"/>
+</symbol>
+<symbol id="s-pasta" viewBox="0 0 100 100">
+<ellipse cx="50" cy="91" rx="38" ry="5" fill="#000" opacity=".14"/>
+<path d="M10 46h80c0 22-18 40-40 40S10 68 10 46z" fill="#f7f2ea"/>
+<path d="M10 46h80c-.6 4-1.6 7-3 10H13c-1.4-3-2.4-6-3-10z" fill="#000" opacity=".06"/>
+<ellipse cx="50" cy="46" rx="40" ry="9" fill="#e8dfd1"/>
+<path d="M18 45c6-15 58-15 64 0" style="fill:var(--t1)"/>
+<g fill="none" style="stroke:var(--t1)" stroke-width="3" stroke-linecap="round"><path d="M24 40c6-8 12 4 18-4s12 4 18-4 10 4 16-2"/><path d="M28 34c6-6 12 4 18-2s12 4 18-2"/></g>
+<path d="M30 41c4-8 16-10 22-4s14 2 18 4c-6 6-34 8-40 0z" style="fill:var(--t2)"/>
+<circle cx="56" cy="31" r="3.5" fill="#3f8f4f"/><circle cx="62" cy="33" r="3" fill="#4fa35e"/>
+<path d="M18 56c4 12 14 20 26 23" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7" fill="none"/>
+</symbol>
+<symbol id="s-drink" viewBox="0 0 100 100">
+<ellipse cx="50" cy="93" rx="24" ry="4" fill="#000" opacity=".14"/>
+<path d="M60 4l-8 34" stroke="#e8505b" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 22h44l-6 64a6 6 0 0 1-6 5H40a6 6 0 0 1-6-5z" fill="#fff" fill-opacity=".7" stroke="#dccfbf" stroke-width="1.5"/>
+<path d="M31 38h38l-4.6 47a5 5 0 0 1-5 4.5H40.6a5 5 0 0 1-5-4.5z" style="fill:var(--t1)"/>
+<rect x="38" y="45" width="10" height="10" rx="2" fill="#fff" opacity=".6" transform="rotate(-12 43 50)"/>
+<rect x="52" y="51" width="9" height="9" rx="2" fill="#fff" opacity=".55" transform="rotate(14 56 55)"/>
+<circle cx="72" cy="24" r="9" style="fill:var(--t2)" stroke="#fff" stroke-width="1.5"/>
+<path d="M36 30l3 52" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</symbol>
+<symbol id="s-dessert" viewBox="0 0 100 100">
+<ellipse cx="50" cy="84" rx="44" ry="10" fill="#fff"/>
+<ellipse cx="50" cy="84" rx="44" ry="10" fill="none" stroke="#e5dccd" stroke-width="1.5"/>
+<path d="M16 46l52-22 16 18v36H16z" style="fill:var(--t2)"/>
+<path d="M16 58h68v8H16z" style="fill:var(--t1)"/>
+<path d="M16 71h68v5H16z" style="fill:var(--t1)" opacity=".75"/>
+<path d="M16 46l52-22 16 18z" style="fill:var(--t1)"/>
+<path d="M68 24l16 18v36l-16-10z" fill="#000" opacity=".08"/>
+<circle cx="62" cy="21" r="6" fill="#d7263d"/><path d="M62 15c1-4 4-5 6-5" stroke="#3f8f4f" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+  <div class="bg-arc a1"></div><div class="bg-arc a2"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<div class="app" id="app">
+  <header class="top">
+    <a class="brand" href="#inicio" data-go="inicio" aria-label="SiteGuard Web: voltar ao início do tour">
+      <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-name">SiteGuard <b>Web</b></span>
+    </a>
+    <div class="top-actions">
+      <button class="btn-ghost" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="menu"><svg class="ic"><use href="#i-grid"/></svg><span>Exemplos</span></button>
+      <a class="btn-glow sm" href="#sua-vez" data-go="sua-vez">Quero um site</a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" data-scene="inicio">
+    <section class="narr-col" aria-label="Narração do tour">
+      <div class="narrs" id="narrs">
+
+        <article class="narr narr-intro" data-scene="inicio">
+          <p class="tag"><svg class="ic"><use href="#i-sparkle"/></svg>Tour interativo</p>
+          <h1 class="say"><span class="ln">Que tipo de site</span><span class="ln">você precisa?</span><span class="ln hl" data-pause="380">Deixa eu te mostrar.</span></h1>
+          <p class="desc fx">Cada exemplo a seguir é um site clicável. Mexa à vontade: use as setas do teclado, deslize para o lado ou toque em “Começar o tour”.</p>
+          <ul class="perks fx">
+            <li><svg class="ic"><use href="#i-calendar"/></svg>Pronto em até 1 semana</li>
+            <li><svg class="ic"><use href="#i-shield"/></svg>Segurança feita por humano</li>
+            <li><svg class="ic"><use href="#i-refund"/></svg>Não gostou? Dinheiro de volta</li>
+          </ul>
+          <p class="fine fx">Marcas, produtos e preços dos sites de exemplo são fictícios. Prazo e garantia seguem as condições do contrato.</p>
+        </article>
+
+        <article class="narr" data-scene="loja">
+          <p class="tag"><svg class="ic"><use href="#i-bag"/></svg>Loja virtual</p>
+          <h2 class="say"><span class="ln">Um site para loja?</span><span class="ln hl" data-pause="460">Veja só...</span></h2>
+          <p class="desc fx">Vitrine caprichada, carrinho, cupom de desconto e pagamento por Pix ou cartão. Sua loja aberta 24 horas por dia, inclusive no domingo.</p>
+          <ul class="chips fx"><li>Carrinho</li><li>Pix e cartão</li><li>Cupons</li><li>Cálculo de frete</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: abra um café, navegue pelo menu e finalize a compra</p>
+        </article>
+
+        <article class="narr" data-scene="videos">
+          <p class="tag"><svg class="ic"><use href="#i-video"/></svg>Plataforma de vídeos</p>
+          <h2 class="say"><span class="ln">Ou prefere um site de vídeos?</span><span class="ln hl" data-pause="420">Podemos também!</span></h2>
+          <p class="desc fx">Player próprio, categorias e “continuar assistindo”. Ideal para cursos, igrejas, criadores de conteúdo e produtoras.</p>
+          <ul class="chips fx"><li>Player próprio</li><li>Área de membros</li><li>Categorias</li><li>Progresso salvo</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: dê o play e navegue por Séries, Filmes e Cursos</p>
+        </article>
+
+        <article class="narr" data-scene="arquivos">
+          <p class="tag"><svg class="ic"><use href="#i-upload"/></svg>Envio de arquivos</p>
+          <h2 class="say"><span class="ln">Um site para anexar arquivos...</span><span class="ln sus" data-pause="650">hm... suspeito.</span><span class="ln hl" data-pause="600">Mas bom, o seu site é seu.</span></h2>
+          <p class="desc fx">Arraste, solte e compartilhe com link protegido por senha. O que tem nos arquivos? Não perguntamos. Só garantimos que fique seguro.</p>
+          <ul class="chips fx"><li>Arrastar e soltar</li><li>Link com senha</li><li>Validade do link</li><li>Criptografia</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: envie um arquivo e explore Lixeira e Compartilhados</p>
+        </article>
+
+        <article class="narr" data-scene="delivery">
+          <p class="tag"><svg class="ic"><use href="#i-pizza"/></svg>Cardápio e delivery</p>
+          <h2 class="say"><span class="ln">Bateu a fome?</span><span class="ln hl" data-pause="460">Cardápio online com pedido no WhatsApp.</span></h2>
+          <p class="desc fx">O cliente escolhe, monta o pedido e envia prontinho pra você. Sem taxa de aplicativo comendo o seu lucro.</p>
+          <ul class="chips fx"><li>Cardápio digital</li><li>Pedido no WhatsApp</li><li>Categorias</li><li>Sem taxa por pedido</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: personalize uma pizza, envie e acompanhe a entrega</p>
+        </article>
+
+        <article class="narr" data-scene="agendamento">
+          <p class="tag"><svg class="ic"><use href="#i-calendar"/></svg>Agendamento online</p>
+          <h2 class="say"><span class="ln">Barbearia, salão ou clínica?</span><span class="ln hl" data-pause="420">Seus clientes agendam sozinhos.</span></h2>
+          <p class="desc fx">Serviço, profissional, dia e horário em poucos toques, 24 horas por dia. Chega de agenda de papel e de “tem horário hoje?” às 23h.</p>
+          <ul class="chips fx"><li>Agenda 24h</li><li>Horários em tempo real</li><li>Confirmação na hora</li><li>Lembretes</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: marque um horário e veja em “Meus horários”</p>
+        </article>
+
+        <article class="narr" data-scene="portfolio">
+          <p class="tag"><svg class="ic"><use href="#i-image"/></svg>Portfólio</p>
+          <h2 class="say"><span class="ln">É artista, fotógrafo ou arquiteto?</span><span class="ln hl" data-pause="420">Seu trabalho merece uma vitrine.</span></h2>
+          <p class="desc fx">Galeria elegante, filtros por categoria e fotos em tela cheia. Pra deixar o cliente com vontade de te contratar.</p>
+          <ul class="chips fx"><li>Galeria</li><li>Filtros</li><li>Tela cheia</li><li>Contato direto</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: abra uma foto ou monte um orçamento em Contato</p>
+        </article>
+
+        <article class="narr" data-scene="casamento">
+          <p class="tag"><svg class="ic"><use href="#i-ring"/></svg>Eventos e casamentos</p>
+          <h2 class="say"><span class="ln">Vai casar?</span><span class="ln hl" data-pause="500">Parabéns! Até o site a gente faz.</span></h2>
+          <p class="desc fx">Contagem regressiva, confirmação de presença, lista de presentes e o endereço da festa. Os padrinhos agradecem.</p>
+          <ul class="chips fx"><li>Contagem regressiva</li><li>Confirmação de presença</li><li>Lista de presentes</li><li>Mapa</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: confirme presença ou escolha um presente</p>
+        </article>
+
+        <article class="narr" data-scene="link-na-bio">
+          <p class="tag"><svg class="ic"><use href="#i-link"/></svg>Link na bio</p>
+          <h2 class="say"><span class="ln">Só quer um link na bio caprichado?</span><span class="ln hl" data-pause="420">Fácil. E com a sua cara.</span></h2>
+          <p class="desc fx">Todos os seus links num lugar só, perfeito para Instagram e TikTok. E sim: todo site que eu faço funciona lindo no celular.</p>
+          <ul class="chips fx"><li>Instagram</li><li>TikTok</li><li>WhatsApp</li><li>100% responsivo</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: toque nos botões, cada um abre uma página</p>
+        </article>
+
+        <article class="narr" data-scene="sistema">
+          <p class="tag"><svg class="ic"><use href="#i-chart"/></svg>Sistemas e painéis</p>
+          <h2 class="say"><span class="ln">Precisa de algo mais parrudo?</span><span class="ln hl" data-pause="420">Painel, relatórios e área do cliente.</span></h2>
+          <p class="desc fx">Vendas, estoque, clientes e indicadores num lugar só, com login seguro e níveis de acesso. Sob medida para o seu negócio.</p>
+          <ul class="chips fx"><li>Dashboard</li><li>Relatórios</li><li>Login seguro</li><li>Área do cliente</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: use o menu lateral e ligue o modo escuro em Ajustes</p>
+        </article>
+
+        <article class="narr" data-scene="identidade">
+          <p class="tag"><svg class="ic"><use href="#i-palette"/></svg>Identidade visual</p>
+          <h2 class="say"><span class="ln">Ainda não tem logo?</span><span class="ln hl" data-pause="420">Faço isso também.</span></h2>
+          <p class="desc fx">Logo, paleta de cores, banners e criativos para anúncios, tudo combinando com o seu site. Sua marca com cara de marca grande.</p>
+          <ul class="chips fx"><li>Logo</li><li>Paleta de cores</li><li>Banners</li><li>Criativos para anúncios</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: troque a paleta e veja tudo mudar junto</p>
+        </article>
+
+        <article class="narr" data-scene="gato">
+          <p class="tag"><svg class="ic"><use href="#i-paw"/></svg>Site pessoal</p>
+          <h2 class="say"><span class="ln">Um site só sobre o seu gato?</span><span class="ln hl" data-pause="650">Sem julgamentos.</span></h2>
+          <p class="desc fx">O site é seu, as regras são suas. Se dá pra imaginar, dá pra construir: da loja virtual ao fã-clube do Bigode.</p>
+          <ul class="chips fx"><li>Fã-clube</li><li>Galeria de sonecas</li><li>Contador de petiscos</li><li>Miau</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: dê um petisco e tire sua carteirinha do fã-clube</p>
+        </article>
+
+        <article class="narr" data-scene="seguranca">
+          <p class="tag"><svg class="ic"><use href="#i-shield"/></svg>Segurança</p>
+          <h2 class="say"><span class="ln">E tudo isso com camadas de segurança</span><span class="ln hl" data-pause="300">feitas por humano.</span></h2>
+          <p class="desc fx">A construção é rápida. A segurança não tem pressa: cada camada é configurada e revisada por uma pessoa de verdade.</p>
+          <ul class="chips fx"><li>HTTPS</li><li>Proteção contra ataques</li><li>Anti-spam</li><li>Revisão manual</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-shield"/></svg>Acompanhe a verificação em tempo real</p>
+        </article>
+
+        <article class="narr" data-scene="manutencao">
+          <p class="tag"><svg class="ic"><use href="#i-wrench"/></svg>Manutenção mensal</p>
+          <h2 class="say"><span class="ln">E depois que o site fica pronto?</span><span class="ln hl" data-pause="420">Eu continuo cuidando dele.</span></h2>
+          <p class="desc fx">Backups, atualizações de segurança, correções e alterações quando você precisar. É opcional: o site é seu, com ou sem plano.</p>
+          <ul class="chips fx"><li>Backups</li><li>Atualizações</li><li>Monitoramento</li><li>Suporte no WhatsApp</li></ul>
+          <p class="try fx"><svg class="ic"><use href="#i-tap"/></svg>Experimente: troque de plano ou peça uma alteração</p>
+        </article>
+
+        <article class="narr narr-final" data-scene="sua-vez">
+          <p class="tag"><svg class="ic"><use href="#i-sparkle"/></svg>Sua vez</p>
+          <h2 class="say"><span class="ln">E aí, qual vai ser o seu?</span><span class="ln hl" data-pause="320">Crio sites por preços justos.</span></h2>
+          <form class="builder fx" id="builder" autocomplete="off">
+            <div class="fld"><label for="bdName">Nome do seu negócio</label><input id="bdName" name="negocio" maxlength="28" placeholder="Ex.: Doces da Ana" enterkeyhint="done"></div>
+            <div class="fld"><span class="lbl" id="bdTypeL">Tipo de site</span><div class="opts" id="bdType" role="group" aria-labelledby="bdTypeL"></div></div>
+            <div class="fld"><span class="lbl" id="bdColorL">Cor principal</span><div class="sws" id="bdColor" role="group" aria-labelledby="bdColorL"></div></div>
+          </form>
+          <div class="cta-row fx"><a class="btn-glow lg" id="ctaWa" href="https://wa.me/" target="_blank" rel="noopener">Solicitar meu site agora<svg class="ic"><use href="#i-right"/></svg></a></div>
+          <ul class="guar fx">
+            <li><svg class="ic"><use href="#i-calendar"/></svg>Pronto em até 1 semana</li>
+            <li><svg class="ic"><use href="#i-shield"/></svg>Segurança feita por humano</li>
+            <li><svg class="ic"><use href="#i-refund"/></svg>Não gostou? Dinheiro de volta</li>
+          </ul>
+          <p class="fine fx"><svg class="ic"><use href="#i-tag"/></svg><span>O preço final depende da complexidade do seu site. Entrega em até 7 dias para projetos elegíveis; garantia de satisfação conforme as condições do contrato.</span></p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="dev-col" aria-label="Demonstração interativa">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="device" id="device" data-kind="laptop">
+        <div class="lid">
+          <div class="screen">
+            <div class="bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="bar-nav"><button type="button" id="navBack" aria-label="Voltar para a página anterior do site" title="Voltar" disabled><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" id="navFwd" aria-label="Avançar" title="Avançar" disabled><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></span>
+              <span class="url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span id="urlText"></span><i class="caret" aria-hidden="true"></i></span>
+              <span class="bar-r"><button type="button" id="navReload" aria-label="Recarregar a página" title="Recarregar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button></span>
+              <i class="load" id="load"></i>
+            </div>
+            <div class="views">
+
+              <!-- INÍCIO: editor de código -->
+              <div class="view v-in" data-view="intro">
+                <div class="scroll"><div class="mk in">
+                  <aside class="in-side" data-b>
+                    <p class="in-h">Projeto</p>
+                    <ul>
+                      <li class="on"><svg class="ic"><use href="#i-file"/></svg>seu-site.html</li>
+                      <li><svg class="ic"><use href="#i-file"/></svg>estilo.css</li>
+                      <li><svg class="ic"><use href="#i-shield"/></svg>seguranca.js</li>
+                    </ul>
+                  </aside>
+                  <div class="in-main">
+                    <div class="in-tabs" data-b><span class="on">seu-site.html</span><span>seguranca.js</span></div>
+<pre class="in-code" data-b><code><span class="cl"><i>1</i><span class="tw"><span class="c-cm">&lt;!-- seu próximo site começa aqui --&gt;</span></span></span>
+<span class="cl"><i>2</i><span class="tw"><span class="c-tg">&lt;site</span></span></span>
+<span class="cl"><i>3</i><span class="tw">  <span class="c-at">tipo</span>=<span class="c-st">"o que você imaginar"</span></span></span>
+<span class="cl"><i>4</i><span class="tw">  <span class="c-at">prazo</span>=<span class="c-st">"até 1 semana"</span></span></span>
+<span class="cl"><i>5</i><span class="tw">  <span class="c-at">preco</span>=<span class="c-st">"justo"</span></span></span>
+<span class="cl"><i>6</i><span class="tw">  <span class="c-at">seguranca</span>=<span class="c-st">"feita por humano"</span></span></span>
+<span class="cl"><i>7</i><span class="tw"><span class="c-tg">/&gt;</span></span></span>
+<span class="cl"><i>8</i><span class="tw"> </span></span>
+<span class="cl"><i>9</i><span class="tw"><span class="c-cm">// aperte “Começar o tour” →</span></span><b class="in-cur"></b></span></code></pre>
+                    <div class="in-status" data-b><span><i class="in-ok"></i>0 erros</span><span><svg class="ic"><use href="#i-lock"/></svg>HTTPS ativo</span><span>pt-BR</span></div>
+                  </div>
+                </div></div>
+              </div>
+
+              <!-- LOJA -->
+              <div class="view v-sh" data-view="loja">
+                <div class="scroll"><div class="mk sh">
+                  <p class="sh-promo" data-b>Cupom <b>PRIMEIRA10</b>: 10% off na primeira compra · Frete grátis acima de R$ 150</p>
+                  <header class="sh-head" data-b>
+                    <a class="sh-logo" data-to="home"><svg class="sh-bean" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(28 12 12)" fill="currentColor"/><path d="M9.2 4.6c3.4 3 2.4 9.6 5.6 14.8" fill="none" stroke="#f7efe4" stroke-width="1.7" stroke-linecap="round"/></svg>Torra Nobre</a>
+                    <nav class="sh-nav"><a data-to="home" data-nav="home">Cafés</a><a data-to="assinatura" data-nav="assinatura">Assinatura</a><a data-to="metodos" data-nav="metodos">Métodos</a><a data-to="historia" data-nav="historia">Nossa história</a></nav>
+                    <div class="sh-icons">
+                      <button class="sh-ib" id="shFindBtn" type="button" aria-label="Buscar cafés" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg></button>
+                      <button class="sh-ib" id="shCart" type="button" aria-label="Abrir carrinho"><svg class="ic"><use href="#i-bag"/></svg><b class="sh-badge" id="shBadge">0</b></button>
+                      <button class="sh-ib sh-burger" id="shBurger" type="button" aria-label="Menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+                    </div>
+                  </header>
+                  <div class="pg" data-pg="home">
+                  <section class="sh-hero" data-b>
+                    <div class="sh-hero-t">
+                      <p>Torra da semana · Sul de Minas</p>
+                      <h3>Café especial, do produtor pra sua xícara.</h3>
+                      <button class="sh-cta" type="button" data-to="home" data-hash="shGrid">Ver todos os cafés</button>
+                    </div>
+                    <svg class="sh-cup" viewBox="0 0 200 160" aria-hidden="true">
+                      <g class="sh-steam" fill="none" stroke="#f3e2cc" stroke-width="5" stroke-linecap="round"><path d="M80 52c-10-12 10-18 0-32"/><path d="M100 48c-10-12 10-18 0-32"/><path d="M120 52c-10-12 10-18 0-32"/></g>
+                      <ellipse cx="100" cy="144" rx="78" ry="11" fill="#000" opacity=".25"/>
+                      <ellipse cx="100" cy="137" rx="70" ry="12" fill="#e9dccb"/>
+                      <path d="M48 70h104l-8 52a20 20 0 0 1-20 16H76a20 20 0 0 1-20-16z" fill="#fbf4ea"/>
+                      <path d="M151 82c22-4 30 26 3 32" fill="none" stroke="#fbf4ea" stroke-width="9"/>
+                      <ellipse cx="100" cy="70" rx="52" ry="9" fill="#6b3f22"/>
+                      <ellipse cx="100" cy="70" rx="44" ry="6" fill="#8a5530"/>
+                      <path d="M60 84c2 20 6 34 12 42" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/>
+                    </svg>
+                  </section>
+                  <div class="sh-grid" id="shGrid"></div>
+                  </div>
+                </div></div>
+                <div class="sh-shade" id="shShade"></div>
+                <aside class="sh-drawer" id="shDrawer" aria-label="Carrinho" data-noswipe>
+                  <div class="sh-dh"><b>Seu carrinho</b><button class="sh-x" id="shClose" type="button" aria-label="Fechar carrinho"><svg class="ic"><use href="#i-x"/></svg></button></div>
+                  <div class="sh-body" id="shBody"></div>
+                </aside>
+                <div class="vt" role="status"></div>
+              </div>
+
+              <!-- VÍDEOS -->
+              <div class="view v-vd" data-view="videos">
+                <div class="scroll"><div class="mk vd">
+                  <header class="vd-head" data-b>
+                    <span class="vd-logo"><svg class="vd-pop" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13h16l-2.5 16h-11z" fill="#fff"/><path d="M11.5 13l1 16M16 13v16M20.5 13l-1 16" stroke="#ff6b3d" stroke-width="2.4"/><circle cx="10" cy="11" r="4" fill="#ffd166"/><circle cx="16" cy="8" r="5" fill="#ffe08a"/><circle cx="22" cy="11" r="4" fill="#ffd166"/></svg>pipoca<b>play</b></span>
+                    <nav class="vd-nav" data-noswipe><a data-to="home" data-nav="home">Início</a><a data-to="series" data-nav="series">Séries</a><a data-to="filmes" data-nav="filmes">Filmes</a><a data-to="cursos" data-nav="cursos">Cursos</a><a data-to="lista" data-nav="lista">Minha lista<em class="vd-cnt" id="vdCnt" hidden>0</em></a></nav>
+                    <div class="vd-user"><button class="vd-ub" id="vdFindBtn" type="button" aria-label="Buscar títulos" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg></button><button class="vd-ub" id="vdBell" type="button" aria-label="Notificações" aria-expanded="false"><svg class="ic"><use href="#i-bell"/></svg><i class="vd-dot"></i></button><span class="vd-av">L</span></div>
+                  </header>
+                  <div class="pg" data-pg="home">
+                  <div class="vd-main">
+                    <section class="vd-left" data-b>
+                      <div class="vd-player" id="vdPlayer">
+                        <svg class="vd-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <defs><linearGradient id="vdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k2)"/></linearGradient></defs>
+                          <rect width="640" height="360" fill="url(#vdSky)"/>
+                          <g class="vd-sun"><circle cx="420" cy="175" r="84" style="fill:var(--sun)" opacity=".18"/><circle cx="420" cy="175" r="54" style="fill:var(--sun)" opacity=".95"/></g>
+                          <g fill="#fff" opacity=".5"><g class="vd-c1"><ellipse cx="120" cy="80" rx="60" ry="14"/><ellipse cx="150" cy="70" rx="34" ry="16"/></g><g class="vd-c2"><ellipse cx="520" cy="62" rx="70" ry="12"/><ellipse cx="490" cy="54" rx="30" ry="13"/></g></g>
+                          <path d="M0 230C90 190 170 200 250 225S420 190 520 210 600 230 640 220V360H0z" style="fill:var(--h1)"/>
+                          <path d="M0 270C120 240 220 250 320 272S500 245 640 262V360H0z" style="fill:var(--h2)"/>
+                          <path d="M0 312C140 292 260 300 380 315S560 300 640 306V360H0z" style="fill:var(--h3)"/>
+                          <g class="vd-birds" fill="none" stroke="#2a1838" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M200 120q8-8 16 0q8-8 16 0"/><path d="M250 100q6-6 12 0q6-6 12 0"/></g>
+                        </svg>
+                        <div class="vd-shade"></div>
+                        <button class="vd-big" id="vdBig" type="button" aria-label="Reproduzir"><svg class="ic"><use href="#i-play"/></svg></button>
+                        <div class="vd-ctrls">
+                          <button class="vd-tg" id="vdToggle" type="button" aria-label="Reproduzir"><svg class="ic"><use href="#i-play"/></svg></button>
+                          <div class="vd-track" id="vdTrack" data-noswipe><i class="vd-fill" id="vdFill"></i></div>
+                          <span class="vd-time" id="vdTime">00:00 / 01:40</span>
+                          <svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg><svg class="ic vd-fs" aria-hidden="true"><use href="#i-expand"/></svg>
+                        </div>
+                      </div>
+                      <div class="vd-info">
+                        <div><h3 id="vdTitle">Além do Horizonte</h3><p id="vdMeta">Trailer · Documentário · 2026</p></div>
+                        <div class="vd-acts"><button class="vd-like" id="vdLike" type="button"><svg class="ic"><use href="#i-heart"/></svg><span>Curtir</span></button><button type="button"><svg class="ic"><use href="#i-plus"/></svg><span>Minha lista</span></button></div>
+                      </div>
+                    </section>
+                    <aside class="vd-side" data-b>
+                      <p class="vd-sh">A seguir</p>
+                      <ul class="vd-list" id="vdList"></ul>
+                    </aside>
+                  </div>
+                  </div>
+                </div></div>
+              </div>
+
+              <!-- ARQUIVOS -->
+              <div class="view v-fl" data-view="arquivos">
+                <div class="scroll"><div class="mk fl">
+                  <aside class="fl-side" data-b>
+                    <span class="fl-logo"><svg class="ic"><use href="#i-drawer"/></svg>Gaveta</span>
+                    <nav data-noswipe><a data-to="home" data-nav="home"><svg class="ic"><use href="#i-folder"/></svg>Meus arquivos</a><a data-to="compartilhados" data-nav="compartilhados"><svg class="ic"><use href="#i-users"/></svg>Compartilhados</a><a data-to="recentes" data-nav="recentes"><svg class="ic"><use href="#i-clock"/></svg>Recentes<em class="fl-cnt" id="flNew" hidden>0</em></a><a data-to="lixeira" data-nav="lixeira"><svg class="ic"><use href="#i-trash"/></svg>Lixeira<em class="fl-cnt" id="flBin">2</em></a></nav>
+                    <div class="fl-store"><span>Armazenamento</span><div class="fl-meter"><i></i></div><small><b id="flUsed">2,1 GB</b> de 10 GB</small></div>
+                  </aside>
+                  <section class="fl-main">
+                    <div class="pg" data-pg="home">
+                    <div class="fl-top" data-b><h3>Meus arquivos</h3><label class="fl-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="flFind" type="search" placeholder="Buscar arquivos" aria-label="Buscar arquivos" autocomplete="off"></label><button class="fl-btn" id="flSim" type="button"><svg class="ic"><use href="#i-upload"/></svg>Simular envio</button></div>
+                    <label class="fl-drop" id="flDrop" data-b data-noswipe>
+                      <input type="file" id="flInput" multiple hidden>
+                      <span class="fl-cloud"><svg class="ic"><use href="#i-cloud"/></svg></span>
+                      <b>Arraste arquivos para cá</b>
+                      <span>ou clique para escolher</span>
+                      <small><svg class="ic"><use href="#i-lock"/></svg>Demonstração: nada sai do seu aparelho</small>
+                    </label>
+                    <div class="fl-tab" data-b>
+                      <div class="fl-th"><span>Nome</span><span>Tamanho</span><span>Status</span><span></span></div>
+                      <ul class="fl-list" id="flList"></ul>
+                      <p class="fl-none" id="flNone" hidden></p>
+                    </div>
+                    <p class="fl-bubble" aria-live="polite"></p>
+                    </div>
+                  </section>
+                </div></div>
+                <div class="vt" role="status"></div>
+              </div>
+
+              <!-- DELIVERY -->
+              <div class="view v-dl" data-view="delivery">
+                <div class="scroll"><div class="mk dl">
+                  <header class="dl-head" data-b>
+                    <a class="dl-brand" data-to="home"><span class="dl-logo"><svg class="ic"><use href="#i-pizza"/></svg></span><div><b>Cantina da Nonna</b><small><i class="dl-dot"></i>Aberto agora · entrega em 30 a 45 min</small></div></a>
+                    <div class="dl-info"><span>Pedido mínimo R$ 30</span><span>Entrega grátis acima de R$ 80</span><button class="dl-trk" id="dlTrk" type="button" data-to="pedido" hidden><i class="dl-dot"></i>Acompanhar pedido</button></div>
+                  </header>
+                  <div class="pg" data-pg="home">
+                  <div class="dl-tabs" id="dlTabs" role="tablist" data-b data-noswipe>
+                    <button type="button" role="tab" aria-selected="true" class="on" data-cat="pizzas">Pizzas</button>
+                    <button type="button" role="tab" aria-selected="false" data-cat="massas">Massas</button>
+                    <button type="button" role="tab" aria-selected="false" data-cat="bebidas">Bebidas</button>
+                    <button type="button" role="tab" aria-selected="false" data-cat="sobremesas">Sobremesas</button>
+                  </div>
+                  <div class="dl-list" id="dlList" data-b></div>
+                  </div>
+                </div></div>
+                <div class="dl-bar" id="dlBar">
+                  <span class="dl-bag"><svg class="ic"><use href="#i-bag"/></svg><b id="dlCount">0</b></span>
+                  <span class="dl-sum"><small>Total do pedido</small><b id="dlTotal">R$ 0,00</b></span>
+                  <button class="dl-send" id="dlSend" type="button"><span class="l1">Ver sacola e finalizar</span><span class="l2">Finalizar</span><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                </div>
+                <div class="dl-chat" id="dlChat" data-noswipe>
+                  <div class="dl-phone" role="dialog" aria-label="Prévia do pedido no WhatsApp">
+                    <div class="dl-ch"><span class="dl-logo"><svg class="ic"><use href="#i-pizza"/></svg></span><div><b>Cantina da Nonna</b><small>online</small></div><button type="button" id="dlClose" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+                    <div class="dl-msgs" id="dlMsgs"></div>
+                    <div class="dl-foot"><button type="button" id="dlTrack" class="dl-go" hidden><svg class="ic"><use href="#i-truck"/></svg>Acompanhar pedido</button><button type="button" id="dlNew">Fazer um novo pedido</button></div>
+                    <p class="dl-note">Demonstração: nenhuma mensagem foi enviada.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AGENDAMENTO -->
+              <div class="view v-bk" data-view="agendamento">
+                <div class="scroll"><div class="mk bk">
+                  <header class="bk-head" data-b>
+                    <a class="bk-logo" data-to="home"><svg class="ic"><use href="#i-scissors"/></svg>NAVALHA <span>barber co.</span></a>
+                    <nav data-noswipe><a data-to="home" data-nav="home">Agendar</a><a data-to="servicos" data-nav="servicos">Serviços</a><a data-to="equipe" data-nav="equipe">Equipe</a><a data-to="local" data-nav="local">Localização</a><a data-to="meus" data-nav="meus">Meus horários<em class="bk-cnt" id="bkCnt" hidden>0</em></a></nav>
+                  </header>
+                  <div class="pg" data-pg="home">
+                  <div class="bk-grid">
+                    <section class="bk-col" data-b>
+                      <h3>Agende seu horário</h3>
+                      <p class="bk-step"><b>1</b>Escolha o serviço</p>
+                      <div class="bk-svcs" id="bkServices"></div>
+                      <p class="bk-step"><b>2</b>Com quem?</p>
+                      <div class="bk-pros" id="bkPros"></div>
+                    </section>
+                    <section class="bk-col bk-cal" data-b>
+                      <p class="bk-step"><b>3</b>Dia e horário</p>
+                      <div class="bk-month"><button type="button" id="bkPrev" aria-label="Mês anterior"><svg class="ic"><use href="#i-chev-l"/></svg></button><b id="bkMonth"></b><button type="button" id="bkNext" aria-label="Próximo mês"><svg class="ic"><use href="#i-chev-r"/></svg></button></div>
+                      <div class="bk-week" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+                      <div class="bk-days" id="bkDays"></div>
+                      <div class="bk-times" id="bkTimes"></div>
+                      <button class="bk-confirm" id="bkConfirm" type="button" disabled>Confirmar agendamento</button>
+                    </section>
+                  </div>
+                  </div>
+                </div></div>
+                <div class="bk-done" id="bkDone" data-noswipe>
+                  <div class="bk-card" role="status">
+                    <svg class="bk-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M21 33l7 7 15-16"/></svg>
+                    <h4>Horário confirmado!</h4>
+                    <p id="bkSum"></p>
+                    <p>Lembrete automático no WhatsApp 1 hora antes.</p>
+                    <div class="bk-dbtns"><button class="bk-again bk-mine" type="button" id="bkMine" data-to="meus">Ver meus horários</button><button class="bk-again" type="button" id="bkAgain">Fazer outro agendamento</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PORTFÓLIO -->
+              <div class="view v-pf" data-view="portfolio">
+                <div class="scroll"><div class="mk pf">
+                  <header class="pf-head" data-b><a class="pf-logo" data-to="home">Lume<span>estúdio de fotografia</span></a><nav data-noswipe><a data-to="home" data-nav="home">Trabalhos</a><a data-to="sobre" data-nav="sobre">Sobre</a><a data-to="contato" data-nav="contato">Contato</a></nav></header>
+                  <div class="pg" data-pg="home">
+                  <div class="pf-intro" data-b>
+                    <h3>Luz natural, <em>histórias reais.</em></h3>
+                    <div class="pf-filters" id="pfFilters" data-noswipe><button type="button" class="on" data-f="all">Todos</button><button type="button" data-f="nat">Natureza</button><button type="button" data-f="city">Cidade</button><button type="button" data-f="abs">Abstrato</button></div>
+                  </div>
+                  <div class="pf-grid" id="pfGrid" data-b></div>
+                  <div class="pf-band" data-b><p>Gostou do que viu? <b>Agenda aberta para 2027.</b></p><button class="pf-cta" type="button" data-to="contato">Pedir orçamento<svg class="ic"><use href="#i-right"/></svg></button></div>
+                  </div>
+                </div></div>
+                <div class="pf-lb" id="pfLb" role="dialog" aria-label="Foto ampliada" data-noswipe>
+                  <button class="pf-nav pf-prev" type="button" aria-label="Foto anterior"><svg class="ic"><use href="#i-chev-l"/></svg></button>
+                  <figure class="pf-fig"><div class="pf-ph" id="pfPh"></div><figcaption id="pfCap"></figcaption></figure>
+                  <button class="pf-nav pf-next" type="button" aria-label="Próxima foto"><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                  <button class="pf-close" type="button" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+
+              <!-- CASAMENTO -->
+              <div class="view v-wd" data-view="casamento">
+                <div class="scroll"><div class="mk wd">
+                  <svg class="wd-leaf l1" viewBox="0 0 120 120" aria-hidden="true"><path d="M6 10c30 10 52 34 64 70" fill="none" stroke="#8a9a7b" stroke-width="2" stroke-linecap="round"/><g fill="#8a9a7b"><ellipse cx="22" cy="17" rx="9" ry="4" transform="rotate(30 22 17)"/><ellipse cx="31" cy="30" rx="9" ry="4" transform="rotate(-25 31 30)" opacity=".75"/><ellipse cx="44" cy="35" rx="10" ry="4.5" transform="rotate(40 44 35)"/><ellipse cx="49" cy="52" rx="10" ry="4.5" transform="rotate(-15 49 52)" opacity=".75"/><ellipse cx="61" cy="57" rx="10" ry="4.5" transform="rotate(55 61 57)"/><ellipse cx="63" cy="74" rx="9" ry="4" transform="rotate(5 63 74)" opacity=".75"/></g><circle cx="15" cy="35" r="5" fill="#d8a7a0"/><circle cx="15" cy="35" r="2" fill="#f3dcd7"/><circle cx="75" cy="44" r="4" fill="#d8a7a0"/></svg>
+                  <svg class="wd-leaf l2" viewBox="0 0 120 120" aria-hidden="true"><path d="M6 10c30 10 52 34 64 70" fill="none" stroke="#8a9a7b" stroke-width="2" stroke-linecap="round"/><g fill="#8a9a7b"><ellipse cx="22" cy="17" rx="9" ry="4" transform="rotate(30 22 17)"/><ellipse cx="31" cy="30" rx="9" ry="4" transform="rotate(-25 31 30)" opacity=".75"/><ellipse cx="44" cy="35" rx="10" ry="4.5" transform="rotate(40 44 35)"/><ellipse cx="49" cy="52" rx="10" ry="4.5" transform="rotate(-15 49 52)" opacity=".75"/><ellipse cx="61" cy="57" rx="10" ry="4.5" transform="rotate(55 61 57)"/><ellipse cx="63" cy="74" rx="9" ry="4" transform="rotate(5 63 74)" opacity=".75"/></g><circle cx="15" cy="35" r="5" fill="#d8a7a0"/><circle cx="15" cy="35" r="2" fill="#f3dcd7"/><circle cx="75" cy="44" r="4" fill="#d8a7a0"/></svg>
+                  <nav class="wd-nav" data-b data-noswipe><a data-to="home" data-nav="home">Início</a><a data-to="historia" data-nav="historia">Nossa história</a><a data-to="cerimonia" data-nav="cerimonia">Cerimônia</a><a data-to="presentes" data-nav="presentes">Presentes</a><a data-to="home" data-hash="wdRsvp">Confirmar presença</a></nav>
+                  <div class="pg" data-pg="home">
+                  <header class="wd-hero" data-b>
+                    <p class="wd-pre">Nós vamos casar!</p>
+                    <h3 class="wd-names">Ana <span>&amp;</span> Pedro</h3>
+                    <p class="wd-date" id="wdDate"></p>
+                  </header>
+                  <div class="wd-count" id="wdCount" data-b aria-label="Contagem regressiva"><div><b>0</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div>
+                  <div class="wd-cards">
+                    <section class="wd-card" data-b><svg class="ic"><use href="#i-pin"/></svg><h4>Cerimônia e festa</h4><p>Espaço Jardim das Oliveiras</p><p>Estrada do Vale, km 4</p><a class="wd-link" data-to="cerimonia">Ver mapa e programação</a></section>
+                    <section class="wd-card" data-b><svg class="ic"><use href="#i-gift"/></svg><h4>Lista de presentes</h4><ul class="wd-gifts"><li>Lua de mel</li><li>Air fryer</li><li>Jogo de panelas</li><li>Cota “pizza de sexta”</li></ul><a class="wd-link" data-to="presentes">Escolher um presente</a></section>
+                    <form class="wd-card wd-rsvp" id="wdRsvp" data-b>
+                      <div class="wd-fields">
+                        <h4>Confirme sua presença</h4>
+                        <input id="wdName" name="nome" maxlength="30" placeholder="Seu nome" aria-label="Seu nome">
+                        <div class="wd-yn"><button type="button" class="on" data-v="1" aria-pressed="true">Eu vou!</button><button type="button" data-v="0" aria-pressed="false">Não poderei</button></div>
+                        <button class="wd-send" type="submit">Confirmar</button>
+                      </div>
+                      <div class="wd-thanks" role="status"><svg class="ic"><use href="#i-heart"/></svg><b></b><p></p><button type="button" class="wd-again">Alterar resposta</button></div>
+                    </form>
+                  </div>
+                  </div>
+                </div></div>
+                <div class="wd-hearts" id="wdHearts" aria-hidden="true"></div>
+              </div>
+
+              <!-- LINK NA BIO -->
+              <div class="view v-lb" data-view="link-na-bio">
+                <div class="scroll"><div class="mk lb">
+                  <div class="lb-sp" aria-hidden="true"></div>
+                  <div class="pg" data-pg="home">
+                  <div class="lb-card">
+                    <div class="lb-av" data-b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff0f5"/><path d="M29 57h42l-6 27H35z" fill="#f59ab5"/><path d="M37 57l2 27M46 57v27M55 57l-1 27M63 57l-3 27" stroke="#e57a9b" stroke-width="2"/><path d="M24 58c-5-10 6-17 12-15 0-10 14-15 18-6 7-6 19 0 16 9 9 0 12 9 6 12z" fill="#fff7fb" stroke="#f3c6d6" stroke-width="1.5"/><circle cx="52" cy="29" r="6" fill="#e23b5c"/><path d="M52 23c1-4 4-6 7-6" stroke="#3f8f4f" stroke-width="2" fill="none" stroke-linecap="round"/><g stroke-width="2.4" stroke-linecap="round"><path d="M36 50l3-2" stroke="#ffd166"/><path d="M47 46l3 1" stroke="#8bd3c7"/><path d="M58 50l2-3" stroke="#c3a6ff"/><path d="M66 54l3 0" stroke="#ff8fb3"/></g></svg></div>
+                    <h3 data-b>Mari Doces</h3>
+                    <p class="lb-bio" data-b>Bolos e doces artesanais · encomendas com 3 dias de antecedência</p>
+                    <div class="lb-links">
+                      <button class="lb-link" type="button" data-b data-to="cardapio"><svg class="ic"><use href="#i-cake"/></svg><span>Cardápio de bolos</span><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                      <button class="lb-link hot" type="button" data-b data-to="encomendar"><svg class="ic"><use href="#i-chat"/></svg><span>Encomendar pelo WhatsApp</span><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                      <button class="lb-link" type="button" data-b data-to="local"><svg class="ic"><use href="#i-pin"/></svg><span>Como chegar na loja</span><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                      <button class="lb-link" type="button" data-b data-to="kits"><svg class="ic"><use href="#i-gift"/></svg><span>Kits para festas</span><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                      <button class="lb-link" type="button" data-b data-to="avaliacoes"><svg class="ic"><use href="#i-star"/></svg><span>Avaliações de clientes</span><em class="lb-rate" id="lbRate">4,9</em><svg class="ic"><use href="#i-chev-r"/></svg></button>
+                    </div>
+                    <div class="lb-soc" data-b><button type="button" aria-label="Instagram"><svg class="ic"><use href="#i-camera"/></svg></button><button type="button" aria-label="TikTok"><svg class="ic"><use href="#i-music"/></svg></button><button type="button" aria-label="YouTube"><svg class="ic"><use href="#i-video"/></svg></button></div>
+                    <p class="lb-foot" data-b>feito pela SiteGuard Web</p>
+                  </div>
+                  </div>
+                </div></div>
+                <div class="vt" role="status"></div>
+              </div>
+
+              <!-- SISTEMA -->
+              <div class="view v-db" data-view="sistema">
+                <div class="scroll"><div class="mk db">
+                  <aside class="db-side" data-b>
+                    <span class="db-mark"><svg class="ic"><use href="#i-layers"/></svg></span>
+                    <a data-to="home" data-nav="home" aria-label="Painel" title="Painel"><svg class="ic"><use href="#i-home"/></svg><span>Painel</span></a>
+                    <a data-to="vendas" data-nav="vendas" aria-label="Vendas" title="Vendas"><svg class="ic"><use href="#i-chart"/></svg><span>Vendas</span></a>
+                    <a data-to="clientes" data-nav="clientes" aria-label="Clientes" title="Clientes"><svg class="ic"><use href="#i-users"/></svg><span>Clientes</span></a>
+                    <a data-to="estoque" data-nav="estoque" aria-label="Estoque" title="Estoque"><svg class="ic"><use href="#i-box"/></svg><span>Estoque</span><em class="db-alert" id="dbLow">2</em></a>
+                    <a data-to="ajustes" data-nav="ajustes" aria-label="Ajustes" title="Ajustes"><svg class="ic"><use href="#i-sliders"/></svg><span>Ajustes</span></a>
+                  </aside>
+                  <section class="db-main">
+                    <div class="pg" data-pg="home">
+                    <header class="db-top" data-b>
+                      <div><h3>Olá, Carla</h3><p><span class="db-store">Atlas Gestão</span> · resumo da sua loja</p></div>
+                      <div class="db-seg" id="dbSeg"><button type="button" data-p="7" aria-pressed="false">7 dias</button><button type="button" class="on" data-p="30" aria-pressed="true">30 dias</button><button type="button" data-p="12" aria-pressed="false">12 meses</button></div>
+                    </header>
+                    <div class="db-kpis" id="dbKpis" data-b></div>
+                    <div class="db-row">
+                      <section class="db-card" data-b><div class="db-ch"><b>Faturamento por dia (R$)</b><span id="dbRange">últimos 30 dias</span></div><div class="db-fig" id="dbFig"><svg id="dbSvg" role="img" aria-label="Gráfico de faturamento"></svg><span class="db-tip" id="dbTip"></span></div></section>
+                      <section class="db-card db-chan" data-b><b>Vendas por canal</b><ul id="dbChan"></ul></section>
+                    </div>
+                    <section class="db-card db-orders" data-b>
+                      <table>
+                        <thead><tr><th>Pedido</th><th>Cliente</th><th class="hide-n">Canal</th><th class="n">Valor</th><th>Status</th></tr></thead>
+                        <tbody>
+                          <tr><td>#1042</td><td>Marina S.</td><td class="hide-n">Site</td><td class="n">R$ 129,90</td><td><span class="db-st ok"><svg class="ic"><use href="#i-check"/></svg>Pago</span></td></tr>
+                          <tr><td>#1041</td><td>João P.</td><td class="hide-n">WhatsApp</td><td class="n">R$ 64,50</td><td><span class="db-st go"><svg class="ic"><use href="#i-box"/></svg>Enviado</span></td></tr>
+                          <tr><td>#1040</td><td>Bruna L.</td><td class="hide-n">Instagram</td><td class="n">R$ 212,00</td><td><span class="db-st wait"><svg class="ic"><use href="#i-clock"/></svg>Pendente</span></td></tr>
+                        </tbody>
+                      </table>
+                      <button class="db-more" type="button" data-to="vendas">Ver todos os pedidos<svg class="ic"><use href="#i-chev-r"/></svg></button>
+                    </section>
+                    </div>
+                  </section>
+                </div></div>
+              </div>
+
+              <!-- IDENTIDADE VISUAL: Brisa Açaí -->
+              <div class="view v-id" data-view="identidade">
+                <div class="scroll"><div class="mk idv">
+                  <header class="id-head" data-b>
+                    <span class="id-brand"><svg class="id-mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-brisa"/></svg><b>brisa</b><small>Manual da marca</small></span>
+                    <div class="id-pal" id="idPal" role="group" aria-label="Paleta de cores"></div>
+                  </header>
+                  <div class="id-grid">
+                    <section class="id-card id-logo" id="idLogo" data-ver="main" data-b>
+                      <p class="id-lbl">Logo</p>
+                      <div class="id-lock">
+                        <svg class="id-big" viewBox="0 0 64 64" role="img" aria-label="Logo da Brisa Açaí: uma tigela de açaí com uma folha"><use href="#s-brisa"/></svg>
+                        <p class="id-word"><b>brisa</b><span>AÇAÍ</span></p>
+                      </div>
+                      <div class="id-ver" id="idVer" role="group" aria-label="Versão do logo">
+                        <button type="button" data-v="main" class="on" aria-pressed="true">Principal</button>
+                        <button type="button" data-v="neg" aria-pressed="false">Negativo</button>
+                        <button type="button" data-v="icon" aria-pressed="false">Ícone</button>
+                      </div>
+                    </section>
+                    <section class="id-card id-colors" data-b>
+                      <p class="id-lbl">Cores</p>
+                      <ul class="id-sw" id="idSw"></ul>
+                    </section>
+                    <section class="id-card id-type" data-b>
+                      <p class="id-lbl">Tipografia</p>
+                      <p class="id-aa">Aa</p>
+                      <p class="id-fn"><b>Fraunces</b>títulos</p>
+                      <p class="id-fn"><b>Plus Jakarta Sans</b>textos</p>
+                    </section>
+                  </div>
+                  <p class="id-sec" data-b>Criativos para anúncios e redes</p>
+                  <div class="id-crea" id="idCrea" data-b>
+                    <figure class="cr cr-post" aria-label="Post patrocinado para o feed">
+                      <span class="cr-ig"><i></i>brisaacai<small>Patrocinado</small></span>
+                      <span class="cr-dot"></span>
+                      <p class="cr-h">Quarta<br>em dobro</p>
+                      <p class="cr-s">Compre 1, leve 2</p>
+                      <svg class="cr-mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-brisa"/></svg>
+                      <span class="cr-cta">Saiba mais<svg class="ic"><use href="#i-chev-r"/></svg></span>
+                    </figure>
+                    <figure class="cr cr-story" aria-label="Story">
+                      <span class="cr-bars"><i></i><i></i><i></i></span>
+                      <p class="cr-k">Novo sabor</p>
+                      <p class="cr-h">Cupuaçu</p>
+                      <svg class="cr-mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-brisa"/></svg>
+                      <span class="cr-stk">Peça já</span>
+                    </figure>
+                    <figure class="cr cr-banner" aria-label="Banner do site">
+                      <svg class="cr-mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-brisa"/></svg>
+                      <p class="cr-h">Açaí de verdade, gelado na sua porta.</p>
+                      <span class="cr-btn">Peça agora</span>
+                    </figure>
+                    <div class="cr-tiles">
+                      <figure class="cr cr-tile" aria-label="Cartão de visita">
+                        <div class="cr-cardo"><svg class="cr-mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-brisa"/></svg><p class="cr-n"><b>brisa</b><span>@brisaacai</span></p></div>
+                      </figure>
+                      <figure class="cr cr-tile" aria-label="Foto de perfil">
+                        <div class="cr-av"><svg class="cr-mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-brisa"/></svg></div>
+                      </figure>
+                      <figure class="cr cr-tile" aria-label="Embalagem">
+                        <svg class="cr-cup" viewBox="0 0 60 80" aria-hidden="true">
+                          <path d="M9 19h42l-4.6 54.6A4 4 0 0 1 42.4 77H17.6a4 4 0 0 1-4-3.4z" style="fill:var(--b1)"/>
+                          <path d="M12 12c2-7 34-7 36 0z" style="fill:var(--b3)" opacity=".9"/>
+                          <rect x="5" y="11" width="50" height="9" rx="3" style="fill:var(--b3)"/>
+                          <circle cx="30" cy="46" r="13.5" style="fill:var(--b3)"/>
+                          <use href="#s-brisa" x="19" y="35" width="22" height="22"/>
+                          <path d="M15 26l3.6 44" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".25"/>
+                        </svg>
+                      </figure>
+                    </div>
+                  </div>
+                </div></div>
+                <div class="vt" role="status"></div>
+              </div>
+
+              <!-- GATO -->
+              <div class="view v-ct" data-view="gato">
+                <div class="scroll"><div class="mk ct">
+                  <header class="ct-head" data-b><a class="ct-logo" data-to="home"><svg class="ic"><use href="#i-paw"/></svg>Bigode<small>fã-clube oficial</small></a><nav data-noswipe><a data-to="home" data-nav="home">Início</a><a data-to="biografia" data-nav="biografia">Biografia</a><a data-to="sonecas" data-nav="sonecas">Sonecas</a><a data-to="fas" data-nav="fas">Fã-clube</a></nav></header>
+                  <div class="pg" data-pg="home">
+                  <div class="ct-hero">
+                    <div class="ct-txt" data-b>
+                      <h3>O gato mais importante da internet*</h3>
+                      <p class="ct-note">*segundo a mãe dele</p>
+                      <div class="ct-stats"><div><b>14h</b><small>de soneca hoje</small></div><div><b>3</b><small>vasos derrubados</small></div><div><b id="ctTreats">0</b><small>petiscos ganhos</small></div></div>
+                      <button class="ct-btn" id="ctBtn" type="button"><svg class="ic"><use href="#i-fish"/></svg>Dar um petisco</button>
+                    </div>
+                    <div class="ct-art" data-b>
+                      <p class="ct-bubble" id="ctBubble" aria-live="polite">miau?</p>
+                      <svg class="ct-cat" viewBox="0 0 300 300" role="img" aria-label="Ilustração do gato Bigode, laranja e com uma mancha em forma de bigode">
+                        <ellipse cx="150" cy="284" rx="96" ry="10" fill="#000" opacity=".1"/>
+                        <g class="ct-tail"><path d="M204 252c42 6 66-22 58-60-4-18-22-26-30-16" fill="none" stroke="#f08a24" stroke-width="22" stroke-linecap="round"/></g>
+                        <path d="M150 128c-48 0-78 40-78 92 0 34 18 60 78 60s78-26 78-60c0-52-30-92-78-92z" fill="#f59a33"/>
+                        <path d="M150 170c-24 0-38 22-38 52 0 26 12 46 38 46s38-20 38-46c0-30-14-52-38-52z" fill="#ffe3bf"/>
+                        <path d="M84 196c10 2 18 8 22 16M82 222c10 0 18 4 22 10M216 196c-10 2-18 8-22 16M218 222c-10 0-18 4-22 10" stroke="#d9741a" stroke-width="6" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="122" cy="277" rx="20" ry="11" fill="#ffe3bf"/><ellipse cx="178" cy="277" rx="20" ry="11" fill="#ffe3bf"/>
+                        <path d="M116 273v8M124 273v8M172 273v8M180 273v8" stroke="#e8c49a" stroke-width="2.5" stroke-linecap="round"/>
+                        <g class="ct-hd">
+                          <path d="M86 84l-6-58 46 30z" fill="#f59a33"/><path d="M92 74l-3-34 24 18z" fill="#ffb3c1"/>
+                          <path d="M214 84l6-58-46 30z" fill="#f59a33"/><path d="M208 74l3-34-24 18z" fill="#ffb3c1"/>
+                          <ellipse cx="150" cy="104" rx="76" ry="64" fill="#f59a33"/>
+                          <path d="M132 44c2 12 2 20 0 28M150 42v30M168 44c-2 12-2 20 0 28" stroke="#d9741a" stroke-width="6" stroke-linecap="round" fill="none"/>
+                          <ellipse cx="150" cy="130" rx="46" ry="30" fill="#ffe3bf"/>
+                          <g class="ct-eyes"><g class="ct-eye"><ellipse cx="120" cy="100" rx="11" ry="14" fill="#2b1d12"/><circle cx="124" cy="95" r="4" fill="#fff"/></g><g class="ct-eye"><ellipse cx="180" cy="100" rx="11" ry="14" fill="#2b1d12"/><circle cx="184" cy="95" r="4" fill="#fff"/></g></g>
+                          <g class="ct-happy" fill="none" stroke="#2b1d12" stroke-width="6" stroke-linecap="round"><path d="M108 104q12-14 24 0"/><path d="M168 104q12-14 24 0"/></g>
+                          <ellipse cx="100" cy="124" rx="10" ry="6" fill="#ff8fa3" opacity=".5"/><ellipse cx="200" cy="124" rx="10" ry="6" fill="#ff8fa3" opacity=".5"/>
+                          <path d="M142 116h16l-8 9z" fill="#ff7b93"/>
+                          <path d="M150 127C140 120 120 120 110 130 104 136 96 134 94 128 96 142 116 146 130 138 138 134 146 133 150 135 154 133 162 134 170 138 184 146 204 142 206 128 204 134 196 136 190 130 180 120 160 120 150 127Z" fill="#4a2c17"/>
+                          <path d="M140 145q10 8 20 0" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>
+                          <g stroke="#7a5236" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M96 124l-40-7M96 133l-40 6M204 124l40-7M204 133l40 6"/></g>
+                        </g>
+                      </svg>
+                      <div class="ct-pops" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="ct-strip" data-b>
+                    <figure class="ct-pol" style="--r:-3deg"><i style="--g:linear-gradient(135deg,#c3a6ff,#8e6bd6)"><svg class="ic"><use href="#i-cat"/></svg></i>Soneca no sofá</figure>
+                    <figure class="ct-pol" style="--r:2deg"><i style="--g:linear-gradient(135deg,#e7c08f,#b98a52)"><svg class="ic"><use href="#i-box"/></svg></i>Caixa nova (o melhor presente)</figure>
+                    <figure class="ct-pol" style="--r:-1.5deg"><i style="--g:linear-gradient(135deg,#5b5b6e,#2c2c3a)"><svg class="ic"><use href="#i-cat"/></svg></i>Julgando você</figure>
+                  </div>
+                  </div>
+                </div></div>
+              </div>
+
+              <!-- SEGURANÇA -->
+              <div class="view v-sc" data-view="seguranca">
+                <div class="scroll"><div class="mk sc">
+                  <div class="sc-top" data-b><svg class="sc-logo" aria-hidden="true"><use href="#logo"/></svg><div><b>Verificação de segurança</b><small>seusite.com.br</small></div><span class="sc-live"><i></i>Monitorando</span></div>
+                  <div class="sc-body">
+                    <div class="sc-ring" data-b>
+                      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sc-track" cx="60" cy="60" r="52"/><circle class="sc-prog" id="scProg" cx="60" cy="60" r="52"/></svg>
+                      <div class="sc-score"><p><b id="scScore">0</b><small>/100</small></p><span id="scState">Analisando…</span></div>
+                    </div>
+                    <ul class="sc-list" id="scList" data-b></ul>
+                  </div>
+                </div></div>
+              </div>
+
+              <!-- MANUTENÇÃO: painel do cliente -->
+              <div class="view v-mt" data-view="manutencao">
+                <div class="scroll"><div class="mk mt">
+                  <header class="mt-head" data-b>
+                    <div class="mt-hi"><h3>Olá, Mari</h3><p>O site <b>maridoces.com.br</b> está em boas mãos.</p></div>
+                    <div class="mt-plans" id="mtPlans" role="group" aria-label="Plano de manutenção"></div>
+                  </header>
+                  <div class="mt-kpis" data-b>
+                    <div class="mt-kpi"><small><svg class="ic"><use href="#i-server"/></svg>Site no ar</small><b><i class="mt-on"></i>Online</b><em>99,9% no último mês</em></div>
+                    <div class="mt-kpi"><small><svg class="ic"><use href="#i-refresh"/></svg>Último backup</small><b id="mtBk">Hoje, 03:00</b><em><span id="mtBkF">Diário</span> · <button type="button" id="mtBkNow">Fazer agora</button></em></div>
+                    <div class="mt-kpi"><small><svg class="ic"><use href="#i-shield"/></svg>Segurança</small><b>Atualizada</b><em id="mtSec">Monitoramento reforçado</em></div>
+                    <div class="mt-kpi" id="mtSpK"><small><svg class="ic"><use href="#i-bolt"/></svg>Velocidade</small><b id="mtSp">0,8 s</b><em id="mtSpN">Otimizada</em></div>
+                  </div>
+                  <div class="mt-row">
+                    <section class="mt-card mt-req" data-b>
+                      <div class="mt-ch"><b>Pedidos de alteração</b><span id="mtHrs"></span></div>
+                      <div class="mt-meter" id="mtMeter"><i></i></div>
+                      <form class="mt-form" id="mtForm" autocomplete="off">
+                        <label class="sr-only" for="mtIn">Descreva a alteração que você quer no site</label>
+                        <input id="mtIn" maxlength="60" placeholder="Ex.: trocar o telefone do rodapé" enterkeyhint="send">
+                        <button type="submit" aria-label="Enviar pedido"><svg class="ic"><use href="#i-send"/></svg></button>
+                      </form>
+                      <ul class="mt-list" id="mtList" aria-live="polite"></ul>
+                    </section>
+                    <section class="mt-card mt-plan" data-b>
+                      <div class="mt-ch"><b>Seu plano</b><span class="mt-opt">Opcional</span></div>
+                      <p class="mt-pn" id="mtPn"></p>
+                      <p class="mt-pr"><b id="mtPr"></b>/mês</p>
+                      <ul class="mt-feat" id="mtFeat"></ul>
+                    </section>
+                  </div>
+                </div></div>
+                <div class="vt" role="status"></div>
+              </div>
+
+              <!-- SUA VEZ: prévia -->
+              <div class="view v-bd" data-view="sua-vez">
+                <div class="scroll"><div class="mk bd">
+                  <header class="bd-head" data-b><a class="bd-home" data-to="home"><span class="bd-logo" id="bdInitial">S</span><b class="bd-brand" id="bdBrand">Seu Negócio</b></a><nav data-noswipe><a data-to="home" data-nav="home">Início</a><a id="bdNav2" data-to="itens" data-nav="itens">Produtos</a><a data-to="contato" data-nav="contato">Contato</a></nav><button class="bd-hcta" type="button" data-to="contato">Fale conosco</button></header>
+                  <div class="pg" data-pg="home">
+                  <section class="bd-hero" data-b>
+                    <div class="bd-txt">
+                      <p class="bd-pill" id="bdPill"></p>
+                      <h3 id="bdTitle">Seu Negócio</h3>
+                      <p id="bdTag"></p>
+                      <div class="bd-btns"><button class="bd-b1" id="bdBtn" type="button" data-to="itens">Ver produtos</button><button class="bd-b2" type="button" data-to="contato">Saiba mais</button></div>
+                    </div>
+                    <div class="bd-art" id="bdArt"><svg class="ic"><use href="#i-bag"/></svg></div>
+                  </section>
+                  <div class="bd-feats" id="bdFeats" data-b></div>
+                  <p class="bd-rib">Prévia ilustrativa · o seu fica ainda melhor</p>
+                  </div>
+                </div></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="base" aria-hidden="true"></div>
+      </div>
+
+      <div class="floaters" aria-hidden="true">
+        <span class="fl8 f-tl" style="--i:0"><svg class="ic"><use href="#i-lock"/></svg>HTTPS</span>
+        <span class="fl8 f-tr" style="--i:1"><svg class="ic"><use href="#i-shield"/></svg>Firewall</span>
+        <span class="fl8 f-br" style="--i:2"><svg class="ic"><use href="#i-key"/></svg>Login seguro</span>
+        <span class="fl8 f-bc" style="--i:3"><svg class="ic"><use href="#i-chat"/></svg>Anti-spam</span>
+        <span class="fl8 f-bl" style="--i:4"><svg class="ic"><use href="#i-users"/></svg>Revisão humana</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ctrl" aria-label="Navegação do tour">
+    <button class="nav-btn" id="prev" type="button" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+    <div class="prog" id="prog"></div>
+    <span class="count" id="count">01 / 15</span>
+    <button class="btn-glow next" id="next" type="button"><span id="nextLabel">Começar o tour</span><svg class="ic"><use href="#i-right"/></svg></button>
+  </nav>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
+  <div class="menu-panel">
+    <div class="menu-head"><h2 id="menuTitle">Escolha um exemplo</h2><button class="nav-btn" id="closeMenu" type="button" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script src="assets/js/mocks.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/pages2.js"></script>
+<script src="assets/js/pages3.js"></script>
+<script src="assets/js/tour.js"></script>
+</body>
+</html>
