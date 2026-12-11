@@ -1397,6 +1397,7 @@ window.M = (() => {
 
   /* ---------- segurança ---------- */
   api.def('seguranca', (() => {
+    const L = window.I18N ? window.I18N.t : s => s;
     const IT = [
       ['i-lock', 'Certificado SSL (HTTPS)', 'Conexão criptografada de ponta a ponta'],
       ['i-shield', 'Proteção contra ataques comuns', 'Injeção de SQL, XSS e força bruta'],
@@ -1404,7 +1405,7 @@ window.M = (() => {
       ['i-key', 'Senhas protegidas', 'Guardadas com hash forte, nunca em texto puro'],
       ['i-sliders', 'Configuração segura', 'Cabeçalhos de segurança e permissões revisados'],
       ['i-users', 'Revisão humana', 'Uma pessoa de verdade revisa cada camada']
-    ];
+    ].map(x => [x[0], L(x[1]), L(x[2])]);
     const C = 326.73;
     let v, timers = [], raf = 0, score = 0;
     function setScore(target) {
@@ -1429,26 +1430,26 @@ window.M = (() => {
       ring.style.strokeDashoffset = C;
       void ring.getBoundingClientRect();
       ring.style.transition = '';
-      $('#scState').textContent = 'Analisando…';
+      $('#scState').textContent = L('Analisando…');
       v.classList.remove('safe');
-      $$('.sc-it', v).forEach(li => { li.classList.remove('run', 'ok'); $('em', li).textContent = 'na fila'; });
+      $$('.sc-it', v).forEach(li => { li.classList.remove('run', 'ok'); $('em', li).textContent = L('na fila'); });
     }
     return {
       init(el) {
         v = el;
-        $('#scList').innerHTML = IT.map(x => `<li class="sc-it"><span class="sc-ico">${ic(x[0])}</span><div><b>${x[1]}</b><small>${x[2]}</small></div><em>na fila</em></li>`).join('');
+        $('#scList').innerHTML = IT.map(x => `<li class="sc-it"><span class="sc-ico">${ic(x[0])}</span><div><b>${x[1]}</b><small>${x[2]}</small></div><em>${L('na fila')}</em></li>`).join('');
       },
       enter() {
         reset();
         $$('.sc-it', v).forEach((li, i) => {
           const at = 700 + i * 560;
-          timers.push(setTimeout(() => { li.classList.add('run'); $('em', li).textContent = 'verificando…'; }, at));
+          timers.push(setTimeout(() => { li.classList.add('run'); $('em', li).textContent = L('verificando…'); }, at));
           timers.push(setTimeout(() => {
             li.classList.remove('run');
             li.classList.add('ok');
             $('em', li).innerHTML = ic('i-check') + 'OK';
             setScore(Math.round((i + 1) / IT.length * 100));
-            if (i === IT.length - 1) { $('#scState').textContent = 'Site protegido'; v.classList.add('safe'); }
+            if (i === IT.length - 1) { $('#scState').textContent = L('Site protegido'); v.classList.add('safe'); }
           }, at + 430));
         });
       },
@@ -1546,6 +1547,10 @@ window.M = (() => {
 
   /* ---------- sua vez: prévia com o nome do visitante ---------- */
   api.def('sua-vez', (() => {
+    /* texts in the visitor's language (i18n.js); Portuguese when it is missing */
+    const L = window.I18N ? window.I18N.t : s => s;
+    const F = window.I18N ? window.I18N.fmt : (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k]);
+    const TLD = L('.com.br');
     const T = [
       { l: 'Loja virtual', m: 'loja virtual', nav: 'Produtos', tag: 'Os melhores produtos, entregues na sua porta.', btn: 'Ver produtos', icon: 'i-bag', f: ['Entrega para todo o Brasil', 'Pix e cartão', 'Compra segura'] },
       { l: 'Delivery', m: 'delivery', nav: 'Cardápio', tag: 'Peça agora e receba quentinho em casa.', btn: 'Ver cardápio', icon: 'i-pizza', f: ['Pedido pelo WhatsApp', 'Entrega rápida', 'Sem taxa de aplicativo'] },
@@ -1553,21 +1558,22 @@ window.M = (() => {
       { l: 'Portfólio', m: 'portfólio', nav: 'Trabalhos', tag: 'Conheça meus trabalhos e vamos criar juntos.', btn: 'Ver trabalhos', icon: 'i-image', f: ['Galeria completa', 'Orçamento rápido', 'Contato direto'] },
       { l: 'Vídeos e cursos', m: 'vídeos e cursos', nav: 'Aulas', tag: 'Assista quando e onde quiser.', btn: 'Começar a assistir', icon: 'i-video', f: ['Área de membros', 'Player próprio', 'Acesso no celular'] },
       { l: 'Outra ideia', m: '', nav: 'Sobre', tag: 'Do jeitinho que você imaginou.', btn: 'Saiba mais', icon: 'i-sparkle', f: ['Feito sob medida', 'Pronto em até 1 semana', 'Segurança inclusa'] }
-    ];
-    const COL = [['Roxo', '#8b5cf6'], ['Azul', '#2f6bff'], ['Verde', '#16a34a'], ['Laranja', '#f97316'], ['Rosa', '#ec4899'], ['Grafite', '#334155']];
-    const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 22) || 'seunegocio';
+    ].map(t => ({ ...t, l: L(t.l), m: t.m && L(t.m), nav: L(t.nav), tag: L(t.tag), btn: L(t.btn), f: t.f.map(L) }));
+    const COL = [['Roxo', '#8b5cf6'], ['Azul', '#2f6bff'], ['Verde', '#16a34a'], ['Laranja', '#f97316'], ['Rosa', '#ec4899'], ['Grafite', '#334155']].map(c => [L(c[0]), c[1]]);
+    const BLANK = L('Seu Negócio');
+    const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 22) || L('seunegocio');
     let ti = 0, ci = 0, inp;
 
     function link() {
-      const name = inp.value.trim(), t = T[ti], who = name ? `"${name}"` : 'o meu negócio';
+      const name = inp.value.trim(), t = T[ti], who = name ? `"${name}"` : L('o meu negócio');
       const msg = t.m
-        ? `Olá! Fiz o tour da SiteGuard Web e quero um site de ${t.m} para ${who}. Pode me passar um orçamento?`
-        : `Olá! Fiz o tour da SiteGuard Web e tenho uma ideia de site para ${who}. Pode me passar um orçamento?`;
+        ? F('Olá! Fiz o tour da SiteGuard Web e quero um site de {m} para {who}. Pode me passar um orçamento?', { m: t.m, who })
+        : F('Olá! Fiz o tour da SiteGuard Web e tenho uma ideia de site para {who}. Pode me passar um orçamento?', { who });
       const phone = (document.body.dataset.whatsapp || '').replace(/\D/g, '');
       return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
     }
     function paint() {
-      const name = inp.value.trim() || 'Seu Negócio', t = T[ti];
+      const name = inp.value.trim() || BLANK, t = T[ti];
       $('.bd').style.setProperty('--ac', COL[ci][1]);
       $('#bdBrand').textContent = name;
       $('#bdTitle').textContent = name;
@@ -1579,10 +1585,10 @@ window.M = (() => {
       $('#bdArt use').setAttribute('href', '#' + t.icon);
       $('#bdFeats').innerHTML = t.f.map(x => `<div>${ic('i-check')}${esc(x)}</div>`).join('');
       $('#ctaWa').href = link();
-      if (window.TOUR) window.TOUR.setUrl(slug(inp.value.trim()) + '.com.br' + api.nav.path('sua-vez'));
+      if (window.TOUR) window.TOUR.setUrl(slug(inp.value.trim()) + TLD + api.nav.path('sua-vez'));
       if (X.suaVez.onPaint) X.suaVez.onPaint();
     }
-    X.suaVez = { slug, onPaint: null, state: () => ({ name: inp.value.trim() || 'Seu Negócio', t: T[ti], ti, c: COL[ci][1] }) };
+    X.suaVez = { slug, onPaint: null, state: () => ({ name: inp.value.trim() || BLANK, t: T[ti], ti, c: COL[ci][1] }) };
 
     return {
       init() {
@@ -1606,7 +1612,7 @@ window.M = (() => {
         });
         inp.addEventListener('input', paint);
         $('#builder').addEventListener('submit', e => { e.preventDefault(); inp.blur(); });
-        api.builderUrl = () => slug(inp.value.trim()) + '.com.br';
+        api.builderUrl = () => slug(inp.value.trim()) + TLD;
         paint();
       }
     };

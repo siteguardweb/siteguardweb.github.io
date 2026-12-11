@@ -706,6 +706,9 @@
   (() => {
     const S = X.suaVez;
     if (!S || !view('sua-vez')) return;
+    /* this preview is part of the pitch, so it follows the visitor's language (i18n.js) */
+    const I = window.I18N, L = I ? I.t : s => s, F = I ? I.fmt : (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k]);
+    const money = n => !I || I.lang === 'pt' ? brl(n) : n.toLocaleString(I.lang === 'es' ? 'es-419' : 'en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' });
     const IT = [
       { h: 'Nossos produtos', p: 'Escolha, pague com Pix ou cartão e receba em casa.', b: 'Adicionar', ok: 'No site de verdade, isso vai direto para o carrinho', items: [['Kit presente', 'Embalagem especial inclusa', 129.9, 'i-gift'], ['Mais vendido', 'O favorito dos clientes', 89.9, 'i-star'], ['Lançamento', 'Acabou de chegar', 99.9, 'i-sparkle'], ['Edição limitada', 'Poucas unidades', 149.9, 'i-award']] },
       { h: 'Cardápio', p: 'Peça em poucos toques e acompanhe a entrega.', b: 'Pedir', ok: 'No site de verdade, isso entra no pedido', items: [['Combo da casa', 'Prato, bebida e sobremesa', 49.9, 'i-pizza'], ['Prato do dia', 'Feito na hora', 32.9, 'i-flame'], ['Porção para dividir', 'Serve 2 a 3 pessoas', 44.9, 'i-users'], ['Sobremesa', 'Para fechar com chave de ouro', 16.9, 'i-cake']] },
@@ -713,22 +716,29 @@
       { h: 'Trabalhos', p: 'Uma seleção dos projetos mais recentes.', gal: [['Projeto Aurora', 'Identidade visual'], ['Casa Jardim', 'Fotografia'], ['Revista Norte', 'Editorial'], ['Café Bonito', 'Marca'], ['Festival Sol', 'Cartazes'], ['Ateliê Pano', 'Site']] },
       { h: 'Aulas', p: 'Assista no seu ritmo, no celular ou no computador.', mods: [['Boas-vindas', 3, 1], ['Primeiros passos', 6, .5], ['Na prática', 8, 0], ['Projeto final', 4, 0]] },
       { h: 'Sobre', p: 'Do jeitinho que você imaginou, feito sob medida.', about: [['i-sparkle', 'Feito sob medida', 'Cada detalhe pensado para o seu público.'], ['i-chat', 'Atendimento próximo', 'Fale direto com quem faz, sem robô.'], ['i-shield', 'Segurança inclusa', 'Site protegido desde o primeiro dia.']] }
-    ];
+    ].map(t => ({
+      ...t, h: L(t.h), p: L(t.p), b: t.b && L(t.b), ok: t.ok && L(t.ok),
+      items: t.items && t.items.map(x => [L(x[0]), L(x[1]), x[2], x[3]]),
+      gal: t.gal && t.gal.map(x => [L(x[0]), L(x[1])]),
+      mods: t.mods && t.mods.map(x => [L(x[0]), x[1], x[2]]),
+      about: t.about && t.about.map(x => [x[0], L(x[1]), L(x[2])])
+    }));
+    const RIB = L('Prévia ilustrativa · o seu fica ainda melhor');
     let itEl = null, ctEl = null;
     const top = (kick, h, p, a) => `<div class="bdp-top"${a}><p class="bdp-kick">${kick}</p><h3>${h}</h3><p>${p}</p></div>`;
     function items(anim) {
       const s = S.state(), t = IT[s.ti], a = anim ? ' data-a' : '', nm = esc(s.name);
       let body;
-      if (t.items) body = `<div class="bdp-grid">${t.items.map((x, i) => `<article class="bdp-it"${a}><i>${ic(x[3])}</i><b>${x[0]}</b><small>${x[1]}</small><div><strong>${brl(x[2])}</strong><button type="button" data-bi="${i}">${t.b}</button></div></article>`).join('')}</div>`;
-      else if (t.gal) body = `<div class="bdp-gal">${t.gal.map((x, i) => `<button type="button" class="bdp-ph" style="--k:${i}"${a} data-toast="No site de verdade, abre o projeto “${x[0]}” com todas as fotos"><span><b>${x[0]}</b><small>${x[1]}</small></span></button>`).join('')}</div>`;
-      else if (t.mods) body = `<ol class="bdp-mods">${t.mods.map((x, i) => `<li${a}><i>${i + 1}</i><div><b>${x[0]}</b><small>${x[1]} aulas${x[2] >= 1 ? ' · concluído' : x[2] ? ' · em andamento' : ''}</small><span class="bdp-pb"><em style="width:${x[2] * 100}%"></em></span></div><button type="button" data-toast="No site de verdade, abre o player na aula certa">${ic('i-play')}${x[2] >= 1 ? 'Rever' : 'Assistir'}</button></li>`).join('')}</ol>`;
-      else body = `<div class="bdp-ab"${a}><p>A <b>${nm}</b> nasceu de uma ideia simples: fazer bem feito e atender de perto. Aqui você encontra tudo sobre o nosso trabalho e fala com a gente em um clique.</p></div><div class="bdp-vals">${t.about.map(x => `<div${a}>${ic(x[0])}<b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>`;
-      itEl.innerHTML = `<div class="bdp">${top(nm, t.h, t.p, a)}${body}<p class="bd-rib">Prévia ilustrativa · o seu fica ainda melhor</p></div>`;
+      if (t.items) body = `<div class="bdp-grid">${t.items.map((x, i) => `<article class="bdp-it"${a}><i>${ic(x[3])}</i><b>${x[0]}</b><small>${x[1]}</small><div><strong>${money(x[2])}</strong><button type="button" data-bi="${i}">${t.b}</button></div></article>`).join('')}</div>`;
+      else if (t.gal) body = `<div class="bdp-gal">${t.gal.map((x, i) => `<button type="button" class="bdp-ph" style="--k:${i}"${a} data-toast="${esc(F('No site de verdade, abre o projeto “{x}” com todas as fotos', { x: x[0] }))}"><span><b>${x[0]}</b><small>${x[1]}</small></span></button>`).join('')}</div>`;
+      else if (t.mods) body = `<ol class="bdp-mods">${t.mods.map((x, i) => `<li${a}><i>${i + 1}</i><div><b>${x[0]}</b><small>${F('{n} aulas', { n: x[1] })}${x[2] >= 1 ? L(' · concluído') : x[2] ? L(' · em andamento') : ''}</small><span class="bdp-pb"><em style="width:${x[2] * 100}%"></em></span></div><button type="button" data-toast="${esc(L('No site de verdade, abre o player na aula certa'))}">${ic('i-play')}${x[2] >= 1 ? L('Rever') : L('Assistir')}</button></li>`).join('')}</ol>`;
+      else body = `<div class="bdp-ab"${a}><p>${F('A <b>{nm}</b> nasceu de uma ideia simples: fazer bem feito e atender de perto. Aqui você encontra tudo sobre o nosso trabalho e fala com a gente em um clique.', { nm })}</p></div><div class="bdp-vals">${t.about.map(x => `<div${a}>${ic(x[0])}<b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>`;
+      itEl.innerHTML = `<div class="bdp">${top(nm, t.h, t.p, a)}${body}<p class="bd-rib">${RIB}</p></div>`;
     }
     function contact() {
-      const s = S.state(), sl = S.slug(s.name === 'Seu Negócio' ? '' : s.name);
+      const s = S.state(), sl = S.slug(s.name === L('Seu Negócio') ? '' : s.name), tld = I ? I.tld : '.com.br';
       $('.bdp-kick', ctEl).textContent = s.name;
-      $('.bdp-cards', ctEl).innerHTML = [['i-chat', 'WhatsApp', 'Resposta em poucos minutos'], ['i-mail', 'E-mail', `contato@${sl}.com.br`], ['i-camera', 'Instagram', '@' + sl], ['i-clock', 'Horário', 'Seg a sex, 9h às 18h']].map(x => `<div>${ic(x[0])}<span><b>${x[1]}</b><small>${esc(x[2])}</small></span></div>`).join('');
+      $('.bdp-cards', ctEl).innerHTML = [['i-chat', 'WhatsApp', L('Resposta em poucos minutos')], ['i-mail', L('E-mail'), `${L('contato')}@${sl}${tld}`], ['i-camera', 'Instagram', '@' + sl], ['i-clock', L('Horário'), L('Seg a sex, 9h às 18h')]].map(x => `<div>${ic(x[0])}<span><b>${x[1]}</b><small>${esc(x[2])}</small></span></div>`).join('');
     }
     S.onPaint = () => {
       const c = M.nav.cur('sua-vez');
@@ -738,7 +748,7 @@
     M.pages('sua-vez', {
       pages: {
         itens: {
-          path: () => '/' + ux.slug(S.state().t.nav), nav: 'itens', label: 'Página interna',
+          path: () => '/' + ux.slug(S.state().t.nav), nav: 'itens', label: L('Página interna'),
           init(el, ctx) {
             itEl = el;
             el.addEventListener('click', e => {
@@ -747,17 +757,17 @@
               const t = IT[S.state().ti];
               b.classList.add('on');
               b.innerHTML = ic('i-check') + t.b;
-              ctx.toast(t.ok + ' (prévia)');
+              ctx.toast(t.ok + L(' (prévia)'));
             });
           },
           show() { items(true); }
         },
         contato: {
-          path: '/contato', label: 'Contato',
-          html: () => `<div class="bdp">${top('', 'Fale com a gente', 'A gente responde rapidinho, em horário comercial.', ' data-a')}
+          path: '/' + L('contato'), label: L('Contato'),
+          html: () => `<div class="bdp">${top('', L('Fale com a gente'), L('A gente responde rapidinho, em horário comercial.'), ' data-a')}
             <div class="bdp-cg"><div class="bdp-cards" data-a></div>
-            <form class="bdp-form" novalidate data-a><label class="ux-fld"><span>Seu nome</span><input name="nome" maxlength="40" autocomplete="off"></label><label class="ux-fld"><span>Mensagem</span><textarea name="msg" rows="4" maxlength="300" placeholder="Oi! Gostaria de saber mais sobre…"></textarea></label><button type="submit" class="bdp-send">${ic('i-send')}Enviar mensagem</button><p class="bdp-ok" role="status" hidden></p></form></div>
-            <p class="bd-rib">Prévia ilustrativa · o seu fica ainda melhor</p></div>`,
+            <form class="bdp-form" novalidate data-a><label class="ux-fld"><span>${L('Seu nome')}</span><input name="nome" maxlength="40" autocomplete="off"></label><label class="ux-fld"><span>${L('Mensagem')}</span><textarea name="msg" rows="4" maxlength="300" placeholder="${esc(L('Oi! Gostaria de saber mais sobre…'))}"></textarea></label><button type="submit" class="bdp-send">${ic('i-send')}${L('Enviar mensagem')}</button><p class="bdp-ok" role="status" hidden></p></form></div>
+            <p class="bd-rib">${RIB}</p></div>`,
           init(el, ctx) {
             ctEl = el;
             const f = $('.bdp-form', el);
@@ -768,11 +778,11 @@
               if (!n.value.trim()) return shake(n);
               if (m.value.trim().length < 3) return shake(m);
               const ok = $('.bdp-ok', f);
-              ok.innerHTML = `${ic('i-check')}Mensagem enviada, ${esc(cap(n.value.trim().split(/\s+/)[0]))}! No seu site, ela chega direto no seu WhatsApp ou e-mail.`;
+              ok.innerHTML = ic('i-check') + F('Mensagem enviada, {n}! No seu site, ela chega direto no seu WhatsApp ou e-mail.', { n: esc(cap(n.value.trim().split(/\s+/)[0])) });
               ok.hidden = false;
               if (!reduce()) restart(ok, 'pop');
               f.reset();
-              ctx.toast('Prévia: nenhuma mensagem foi enviada de verdade');
+              ctx.toast(L('Prévia: nenhuma mensagem foi enviada de verdade'));
             });
           },
           show(el) { contact(); $('.bdp-ok', el).hidden = true; }

@@ -25,6 +25,9 @@
     { id: 'manutencao', label: 'Manutenção', icon: 'i-wrench', url: 'maridoces.com.br/painel', view: 'manutencao', device: 'laptop', tint: '#22c55e' },
     { id: 'sua-vez', label: 'Sua vez', icon: 'i-sparkle', url: 'seunegocio.com.br', view: 'sua-vez', device: 'laptop', tint: '#a855f7' }
   ];
+  /* scene names and button labels in the visitor's language (i18n.js); Portuguese when it is missing */
+  const L = window.I18N ? window.I18N.t : s => s;
+  SCENES.forEach(s => { s.label = L(s.label); if (s.menu) s.menu = L(s.menu); s.url = L(s.url); });
 
   const stage = $('#stage'), narrsEl = $('#narrs'), device = $('#device'), urlText = $('#urlText'), load = $('#load');
   const live = $('#live'), app = $('#app'), menu = $('#menu'), openBtn = $('#openMenu'), prog = $('#prog');
@@ -80,7 +83,7 @@
   M.init();
   views.forEach(v => { if (v) $$('[data-b]', v).forEach((el, i) => el.style.setProperty('--d', Math.min(i * 55, 900) + 'ms')); });
 
-  prog.innerHTML = SCENES.map((s, i) => `<button class="seg" type="button" data-i="${i}" title="${esc(s.label)}" aria-label="Ir para ${esc(s.label)}"></button>`).join('');
+  prog.innerHTML = SCENES.map((s, i) => `<button class="seg" type="button" data-i="${i}" title="${esc(s.label)}" aria-label="${esc(L('Ir para ') + s.label)}"></button>`).join('');
   const segs = $$('.seg', prog);
   $('#menuGrid').innerHTML = SCENES.map((s, i) => i ? `<button class="mcard" type="button" data-i="${i}"><svg class="ic" aria-hidden="true"><use href="#${s.icon}"/></svg><b>${esc(s.menu || s.label)}</b><span>${esc(narrs[i]._lines[0])}</span></button>` : '').join('');
   const cards = $$('.mcard');
@@ -107,7 +110,7 @@
   function ui() {
     const n = SCENES.length;
     $('#prev').disabled = cur === 0;
-    $('#nextLabel').textContent = cur === 0 ? 'Começar o tour' : cur === n - 1 ? 'Ver o tour de novo' : 'Próximo: ' + SCENES[cur + 1].label;
+    $('#nextLabel').textContent = cur === 0 ? L('Começar o tour') : cur === n - 1 ? L('Ver o tour de novo') : L('Próximo: ') + SCENES[cur + 1].label;
     segs.forEach((b, k) => {
       b.classList.toggle('on', k === cur);
       b.classList.toggle('done', k < cur);
