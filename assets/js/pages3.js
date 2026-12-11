@@ -713,7 +713,7 @@
     if (!S || !view('sua-vez')) return;
     /* this preview is part of the pitch, so it follows the visitor's language (i18n.js) */
     const I = window.I18N, L = I ? I.t : s => s, F = I ? I.fmt : (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k]);
-    const money = n => !I || I.lang === 'pt' ? brl(n) : n.toLocaleString(I.lang === 'es' ? 'es-419' : 'en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' });
+    const money = n => (I ? I.money(n) : brl(n));
     const IT = [
       { h: 'Nossos produtos', p: 'Escolha, pague com Pix ou cartão e receba em casa.', b: 'Adicionar', ok: 'No site de verdade, isso vai direto para o carrinho', items: [['Kit presente', 'Embalagem especial inclusa', 129.9, 'i-gift'], ['Mais vendido', 'O favorito dos clientes', 89.9, 'i-star'], ['Lançamento', 'Acabou de chegar', 99.9, 'i-sparkle'], ['Edição limitada', 'Poucas unidades', 149.9, 'i-award']] },
       { h: 'Cardápio', p: 'Peça em poucos toques e acompanhe a entrega.', b: 'Pedir', ok: 'No site de verdade, isso entra no pedido', items: [['Combo da casa', 'Prato, bebida e sobremesa', 49.9, 'i-pizza'], ['Prato do dia', 'Feito na hora', 32.9, 'i-flame'], ['Porção para dividir', 'Serve 2 a 3 pessoas', 44.9, 'i-users'], ['Sobremesa', 'Para fechar com chave de ouro', 16.9, 'i-cake']] },

@@ -475,11 +475,17 @@
   }
 
   /* ---------- money, numbers and dates ----------
-     Outside Portuguese the example prices are shown in US dollars (same figures: they are fictional). */
-  const loc = { pt: 'pt-BR', en: 'en-US', es: 'es-419' }[lang];
-  const money = (n, d = 2) => n.toLocaleString(loc, col < 0
-    ? { style: 'currency', currency: 'BRL', minimumFractionDigits: d, maximumFractionDigits: d }
-    : { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+     Outside Portuguese the example prices keep their figures (they are fictional) and are shown in US dollars,
+     or in euros for Spanish-speaking visitors in Europe. ?cur=eur or ?cur=usd in the address picks one by hand. */
+  const cur = (() => {
+    if (col < 0) return 'BRL';
+    let q = '';
+    try { q = (new URLSearchParams(location.search).get('cur') || '').toUpperCase(); } catch (e) {}
+    if (q === 'EUR' || q === 'USD') return q;
+    return lang === 'es' && /^(Europe\/|Atlantic\/Canary|Africa\/Ceuta)/.test(tz) ? 'EUR' : 'USD';
+  })();
+  const loc = col < 0 ? 'pt-BR' : lang === 'en' ? 'en-US' : cur === 'EUR' ? 'es-ES' : 'es-419';
+  const money = (n, d = 2) => n.toLocaleString(loc, { style: 'currency', currency: cur, currencyDisplay: cur === 'BRL' ? 'symbol' : 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
   /* Brazilian-formatted amounts written in the text ("R$ 1.234,90", "4,9", "1.200 m") in the visitor's format */
   const ptNum = (i, d) => +(i.replace(/\./g, '') + (d ? '.' + d : ''));
   function localize(s) {
@@ -656,5 +662,5 @@
 
   translatePage();
   addPicker();
-  window.I18N = { lang, loc, t, fmt, money, site, sites, missing, tld: t('.com.br') };
+  window.I18N = { lang, loc, cur, t, fmt, money, site, sites, missing, tld: t('.com.br') };
 })();
