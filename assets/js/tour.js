@@ -313,7 +313,7 @@
   const host = s => s.id === 'sua-vez' && M.builderUrl ? M.builderUrl() : s.url;
   window.TOUR = {
     setUrl: u => { if (cur >= 0 && SCENES[cur].id === 'sua-vez') setUrl(u, true); },
-    path: (viewId, p) => { if (cur >= 0 && SCENES[cur].view === viewId) setUrl(host(SCENES[cur]) + p); },
+    path: (viewId, p) => { if (cur >= 0 && SCENES[cur].view === viewId) setUrl(host(SCENES[cur]) + (window.I18N ? window.I18N.site(p) : p)); },
     load: () => { load.classList.remove('run'); void load.offsetWidth; load.classList.add('run'); },
     toast
   };

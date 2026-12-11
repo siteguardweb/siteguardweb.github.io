@@ -5,9 +5,12 @@ window.M = (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const reg = {};
-  const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const brl0 = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 });
-  const num = n => n.toLocaleString('pt-BR');
+  /* numbers, prices and dates in the visitor's language (i18n.js): reais in Portuguese, dollars otherwise */
+  const I = window.I18N;
+  const LOC = I ? I.loc : 'pt-BR';
+  const brl = n => (I ? I.money(n) : n.toLocaleString(LOC, { style: 'currency', currency: 'BRL' }));
+  const brl0 = n => (I ? I.money(n, 0) : n.toLocaleString(LOC, { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 }));
+  const num = n => n.toLocaleString(LOC);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ic = id => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
   const view = id => $(`.view[data-view="${id}"]`);
@@ -454,7 +457,7 @@ window.M = (() => {
     ];
     const LINES = ['Não vou perguntar o que tem aí.', 'Hm... ok. Seu site, suas regras.', 'Guardado e criptografado. Não espiei.'];
     const QUOTA = 10e9;
-    const n1 = x => x.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    const n1 = x => x.toLocaleString(LOC, { maximumFractionDigits: 1 });
     const size = b => b < 1e3 ? Math.round(b) + ' B' : b < 1e6 ? Math.round(b / 1e3) + ' KB' : b < 1e9 ? n1(b / 1e6) + ' MB' : n1(b / 1e9) + ' GB';
     const ext = n => { const m = /\.([a-z0-9]+)$/i.exec(n); return m ? m[1].toLowerCase() : ''; };
     const kind = e => e === 'pdf' ? 'pdf' : /^(docx?|txt|odt|rtf|md)$/.test(e) ? 'doc' : /^(xlsx?|csv|ods)$/.test(e) ? 'xls' : /^(zip|rar|7z|tar|gz)$/.test(e) ? 'zip' : /^(png|jpe?g|gif|webp|svg|heic|bmp)$/.test(e) ? 'img' : /^(mp4|mov|avi|mkv|webm)$/.test(e) ? 'vid' : '';
@@ -852,12 +855,12 @@ window.M = (() => {
     }
     function cal() {
       const first = new Date(vy, vm, 1), days = new Date(vy, vm + 1, 0).getDate(), t0 = day0(new Date());
-      $('#bkMonth').textContent = cap(first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
+      $('#bkMonth').textContent = cap(first.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }));
       let h = '';
       for (let i = 0; i < first.getDay(); i++) h += '<span></span>';
       for (let dd = 1; dd <= days; dd++) {
         const d = new Date(vy, vm, dd), on = same(d, date);
-        h += `<button type="button" data-d="${dd}" class="${same(d, t0) ? 'today' : ''}${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}"${avail(d) ? '' : ' disabled'}>${dd}</button>`;
+        h += `<button type="button" data-d="${dd}" class="${same(d, t0) ? 'today' : ''}${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' })}"${avail(d) ? '' : ' disabled'}>${dd}</button>`;
       }
       $('#bkDays').innerHTML = h;
       const cm = t0.getFullYear() * 12 + t0.getMonth(), vabs = vy * 12 + vm;
@@ -869,7 +872,7 @@ window.M = (() => {
       $('#bkConfirm').disabled = !(date && time);
     }
     function book() {
-      const d = date.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const d = date.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' });
       $('#bkSum').innerHTML = `<strong>${S[svc].n}</strong> com ${pro === 2 ? 'o primeiro barbeiro livre' : PROS[pro].n}<br>${d} às ${time.replace(':00', 'h')}`;
       booked.add(key(date) + ' ' + time);
       X.agendamento.list.push({ id: ++bid, svc, pro, date: new Date(date), time, k: key(date) + ' ' + time });
@@ -1117,7 +1120,7 @@ window.M = (() => {
         d.setDate(d.getDate() + (6 - d.getDay() + 7) % 7);
         d.setHours(16, 0, 0, 0);
         target = d.getTime();
-        $('#wdDate').textContent = cap(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + ' · 16h';
+        $('#wdDate').textContent = cap(d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + ' · 16h';
         tick();
         const form = $('#wdRsvp'), yn = $$('.wd-yn button', form), inp = $('#wdName');
         yn.forEach(b => b.addEventListener('click', () => { going = b.dataset.v === '1'; pick(yn, b); }));
@@ -1173,12 +1176,12 @@ window.M = (() => {
         if (n === 12) {
           const d = new Date(now.getFullYear(), now.getMonth() - (n - 1 - i), 1);
           if (d.getMonth() >= 10) w *= 1.15;
-          labels.push(d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''));
+          labels.push(d.toLocaleDateString(LOC, { month: 'short' }).replace('.', ''));
         } else {
           const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (n - 1 - i)), dow = d.getDay();
           if (dow === 5 || dow === 6) w *= 1.18;
           if (dow === 0) w *= .82;
-          labels.push(n === 7 ? d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '') : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }));
+          labels.push(n === 7 ? d.toLocaleDateString(LOC, { weekday: 'short' }).replace('.', '') : d.toLocaleDateString(LOC, { day: '2-digit', month: '2-digit' }));
         }
         raw.push(w);
       }
@@ -1192,8 +1195,9 @@ window.M = (() => {
       return [1, 2, 2.5, 5, 10].reduce((best, s) => Math.abs(s - f) < Math.abs(best - f) ? s : best, 1) * p;
     }
     function short(n) {
-      if (n >= 1e6) return (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi';
-      if (n >= 1e3) return (n / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil';
+      if (LOC !== 'pt-BR' && n >= 1e3) return n.toLocaleString(LOC, { notation: 'compact', maximumFractionDigits: 1 });
+      if (n >= 1e6) return (n / 1e6).toLocaleString(LOC, { maximumFractionDigits: 1 }) + ' mi';
+      if (n >= 1e3) return (n / 1e3).toLocaleString(LOC, { maximumFractionDigits: 1 }) + ' mil';
       return String(n);
     }
     function smooth(p) {
@@ -1460,16 +1464,16 @@ window.M = (() => {
   /* ---------- manutenção: painel do cliente (planos reais da SiteGuard Web) ---------- */
   api.def('manutencao', (() => {
     const PL = [
-      { n: 'Essencial', p: 99.9, h: 0, bk: ['Domingo, 03:00', 'Semanal'], sec: 'Atualizações em dia', sp: null,
+      { n: 'Essencial', p: 99.9, usd: 29, h: 0, bk: ['Domingo, 03:00', 'Semanal'], sec: 'Atualizações em dia', sp: null,
         f: ['Monitoramento do funcionamento do site', 'Atualizações de segurança', 'Backups semanais', 'Correções de erros', 'Pequenas alterações de conteúdo', 'Suporte via WhatsApp'] },
-      { n: 'Profissional', p: 199.9, h: 2, bk: ['Hoje, 03:00', 'Diário'], sec: 'Monitoramento reforçado', sp: ['0,8 s', 'Otimizada'],
+      { n: 'Profissional', p: 199.9, usd: 59, h: 2, bk: ['Hoje, 03:00', 'Diário'], sec: 'Monitoramento reforçado', sp: ['0,8 s', 'Otimizada'],
         f: ['Tudo do plano Essencial', 'Backups diários', 'Otimização de velocidade e desempenho', 'Monitoramento adicional de segurança', 'Até 2 horas de alterações por mês', 'Atendimento prioritário'] },
-      { n: 'Premium', p: 349.9, h: 5, bk: ['Hoje, 03:00', 'Diário'], sec: 'Revisão periódica feita', sp: ['0,6 s', 'Otimização contínua'],
+      { n: 'Premium', p: 349.9, usd: 99, h: 5, bk: ['Hoje, 03:00', 'Diário'], sec: 'Revisão periódica feita', sp: ['0,6 s', 'Otimização contínua'],
         f: ['Tudo do plano Profissional', 'Até 5 horas de alterações por mês', 'Relatório mensal de desempenho', 'Revisões periódicas de segurança', 'Otimização contínua do site', 'Suporte com prioridade máxima'] }
     ];
     const ST = { new: 'Recebido', go: 'Em andamento', ok: 'Concluído' };
     let v, plan = 1, used = 0.5, timers = [];
-    const fmtH = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' h';
+    const fmtH = n => n.toLocaleString(LOC, { maximumFractionDigits: 1 }) + ' h';
     function hours() {
       const p = PL[plan];
       $('#mtHrs').textContent = p.h ? `${fmtH(Math.min(used, p.h))} de ${fmtH(p.h)} usadas` : 'Pequenas alterações incluídas';
@@ -1481,7 +1485,7 @@ window.M = (() => {
       const p = PL[i];
       pick($$('#mtPlans button'), $$('#mtPlans button')[i]);
       $('#mtPn').textContent = p.n;
-      $('#mtPr').textContent = brl(p.p);
+      $('#mtPr').textContent = LOC === 'pt-BR' ? brl(p.p) : brl0(p.usd);
       $('#mtFeat').innerHTML = p.f.map((t, k) => `<li style="${anim ? `animation:rowin .3s ease ${k * 40}ms backwards` : ''}">${ic('i-check')}${t}</li>`).join('');
       $('#mtBk').textContent = p.bk[0];
       $('#mtBkF').textContent = p.bk[1];

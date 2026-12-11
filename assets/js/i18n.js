@@ -61,7 +61,7 @@
     'Pronto em até 1 semana': ['Ready in up to 1 week', 'Listo en hasta 1 semana'],
     'Segurança feita por humano': ['Security done by a human', 'Seguridad hecha por una persona'],
     'Não gostou? Dinheiro de volta': ['Not happy? Money back', '¿No te gustó? Te devolvemos el dinero'],
-    'Marcas, produtos e preços dos sites de exemplo são fictícios. Prazo e garantia seguem as condições do contrato.': ['Brands, products and prices on the example sites are fictional, and the examples are shown in Portuguese: yours will be in your language. Timeline and guarantee follow the contract terms.', 'Las marcas, productos y precios de los sitios de ejemplo son ficticios, y los ejemplos están en portugués: el tuyo estará en tu idioma. El plazo y la garantía siguen las condiciones del contrato.'],
+    'Marcas, produtos e preços dos sites de exemplo são fictícios. Prazo e garantia seguem as condições do contrato.': ['Brands, products and prices on the example sites are fictional. Timeline and guarantee follow the contract terms.', 'Las marcas, productos y precios de los sitios de ejemplo son ficticios. El plazo y la garantía siguen las condiciones del contrato.'],
 
     /* loja */
     'Um site para loja?': ['A website for your store?', '¿Un sitio para tu tienda?'],
@@ -421,7 +421,7 @@
   document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[lang];
   document.documentElement.dataset.lang = lang;
 
-  /* only the tour itself is translated here: the example mini-sites inside the device keep their own text */
+  /* the tour itself; the example mini-sites inside the device are handled further down */
   const ROOTS = ['header.top', '.narr-col', '.device .bar', '.view[data-view="intro"]', '.view[data-view="seguranca"]', '.view[data-view="sua-vez"]', '.floaters', 'nav.ctrl', '#menu'];
   const ATTRS = ['aria-label', 'title', 'placeholder'];
 
@@ -474,8 +474,175 @@
     });
   }
 
-  /* for checking translations from the console: I18N.missing() lists tour text still in Portuguese */
-  function missing() {
+  /* ---------- money, numbers and dates ----------
+     Outside Portuguese the example prices are shown in US dollars (same figures: they are fictional). */
+  const loc = { pt: 'pt-BR', en: 'en-US', es: 'es-419' }[lang];
+  const money = (n, d = 2) => n.toLocaleString(loc, col < 0
+    ? { style: 'currency', currency: 'BRL', minimumFractionDigits: d, maximumFractionDigits: d }
+    : { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+  /* Brazilian-formatted amounts written in the text ("R$ 1.234,90", "4,9", "1.200 m") in the visitor's format */
+  const ptNum = (i, d) => +(i.replace(/\./g, '') + (d ? '.' + d : ''));
+  function localize(s) {
+    if (col < 0 || !/\d/.test(s)) return s;
+    return s
+      .replace(/R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?/g, (m, i, d) => money(ptNum(i, d), d ? 2 : 0))
+      .replace(/(^|[^\d.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d{1,2})(?![\d,]|\.\d)/g, (m, pre, n) => {
+        const [i, d] = n.split(',');
+        return pre + ptNum(i, d).toLocaleString(loc, { maximumFractionDigits: d ? d.length : 0, minimumFractionDigits: d ? d.length : 0 });
+      });
+  }
+
+  /* ---------- example mini-sites ----------
+     Their text is translated as it reaches the page, both the HTML and whatever the scripts draw later,
+     with the dictionary in i18n-sites.js. A {0}, {1}… in a key stands for a value the script fills in
+     (a name, a price, a date); that value is translated too when the dictionary has it. */
+  const PATS = [];
+  const LETTER = /[A-Za-zÀ-ÿ]/;
+  let lower = null;
+  function addPattern(k, v) {
+    const parts = k.split(/(\{\d+\})/);
+    const ph = parts.map(p => /^\{\d+\}$/.test(p));
+    const first = ph.indexOf(true), last = ph.lastIndexOf(true);
+    const lits = parts.filter((p, i) => !ph[i] && p);
+    let src = '';
+    parts.forEach((p, i) => {
+      if (!ph[i]) { src += p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return; }
+      const lead = !lits.length || parts.slice(0, i).every((q, j) => ph[j] || !q);
+      const trail = parts.slice(i + 1).every((q, j) => ph[i + 1 + j] || !q);
+      src += lead ? '(.*?)' : trail ? '(.*)' : '(.+?)';
+    });
+    if (first < 0 || !lits.length) return;
+    const nums = parts.filter((p, i) => ph[i]).map(p => +p.slice(1, -1));
+    PATS.push({
+      re: new RegExp('^' + src + '$'),
+      lit: lits.reduce((a, b) => (b.trim().length > a.length ? b.trim() : a), ''),
+      size: lits.join('').length,
+      nums,
+      v
+    });
+  }
+  /* a value glued to a word ("Fazenda" + "s") is not a match */
+  function glued(m, p) {
+    const lead = m[1], tail = m[m.length - 1], a = p.re.source;
+    if (a.startsWith('^(.*?)') && lead && LETTER.test(lead.slice(-1)) && LETTER.test(m.input.charAt(lead.length))) return true;
+    if (a.endsWith('(.*)$') && tail && LETTER.test(tail.charAt(0)) && LETTER.test(m.input.charAt(m.input.length - tail.length - 1))) return true;
+    return false;
+  }
+  function byCase(s) {
+    if (!lower) {
+      lower = {};
+      Object.keys(D).forEach(k => { const l = k.toLowerCase(); if (!(l in lower)) lower[l] = k; });
+    }
+    const k = lower[s.toLowerCase()];
+    if (!k) return null;
+    const v = D[k][col];
+    if (s === s.toUpperCase() && s !== s.toLowerCase()) return v.toUpperCase();
+    if (s.charAt(0) !== s.charAt(0).toUpperCase()) return v.charAt(0).toLowerCase() + v.slice(1);
+    return v.charAt(0).toUpperCase() + v.slice(1);
+  }
+  /* one piece of text (already trimmed): its translation, or null */
+  function tr(s, depth) {
+    if (D[s]) return D[s][col];
+    const c = byCase(s);
+    if (c) return c;
+    for (const p of PATS) {
+      if (p.lit && !s.includes(p.lit)) continue;
+      const m = p.re.exec(s);
+      if (!m || glued(m, p)) continue;
+      return p.v[col].replace(/\{(\d+)\}/g, (x, n) => {
+        const val = (m[p.nums.indexOf(+n) + 1] || '').trim();
+        return val && depth < 3 ? (tr(val, depth + 1) || pieces(val, depth + 1) || val) : val;
+      });
+    }
+    return null;
+  }
+  /* "Grande · borda Catupiry", "2 cotas": translate the parts the dictionary knows */
+  function pieces(s, depth) {
+    const segs = s.split(' · ');
+    if (segs.length > 1) {
+      let hit = false;
+      const out = segs.map(x => { const r = x && (tr(x, depth) || lead(x, depth)); if (r) hit = true; return r || x; });
+      return hit ? out.join(' · ') : null;
+    }
+    return lead(s, depth);
+  }
+  function lead(s, depth) {
+    const m = /^([+\-−]?\d[\d.,]*\s*[x×]?\s+|[½¼]\s*)(.+)$/.exec(s);
+    if (!m) return null;
+    const r = tr(m[2], depth);
+    return r ? m[1] + r : null;
+  }
+  /* a whole text node or attribute: keeps its outer spaces and line breaks */
+  function site(raw) {
+    if (col < 0 || raw == null) return raw;
+    const str = String(raw);
+    if (str.includes('\n') && str.trim().includes('\n')) return str.split('\n').map(site).join('\n');
+    const key = norm(str);
+    if (!key) return str;
+    let out = LETTER.test(key) ? (tr(key, 0) || pieces(key, 0)) : null;
+    out = localize(out == null ? key : out);
+    return out === key ? str : str.match(/^\s*/)[0] + out + str.match(/\s*$/)[0];
+  }
+
+  const SKIP = '.device .bar, .view[data-view="intro"], .view[data-view="seguranca"], .view[data-view="sua-vez"], script, style';
+  const SITE_ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
+  const done = new WeakMap();
+  const MISS = new Set();
+  function doText(n) {
+    const p = n.parentElement;
+    if (!p || p.closest(SKIP) || done.get(n) === n.nodeValue) return;
+    const v = site(n.nodeValue);
+    if (v !== n.nodeValue) n.nodeValue = v;
+    else if (/[a-zà-ú]{3}/i.test(v) && v.trim().length > 1) MISS.add(norm(v));
+    done.set(n, n.nodeValue);
+  }
+  function doAttr(el, a) {
+    const v = el.getAttribute(a);
+    if (!v) return;
+    const seen = done.get(el) || {};
+    if (seen[a] === v) return;
+    const r = site(v);
+    if (r !== v) el.setAttribute(a, r);
+    seen[a] = r;
+    done.set(el, seen);
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 || root.closest(SKIP)) return;
+    SITE_ATTRS.forEach(a => doAttr(root, a));
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.nodeType === 1 && n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    while (w.nextNode()) {
+      const n = w.currentNode;
+      if (n.nodeType === 3) doText(n);
+      else SITE_ATTRS.forEach(a => doAttr(n, a));
+    }
+  }
+  /* called by i18n-sites.js with its dictionary, before the mini-sites' scripts run */
+  function sites(dict) {
+    if (col < 0) return;
+    Object.keys(dict).forEach(k => {
+      const v = dict[k].map(x => x.trim()), n = norm(k);
+      if (/\{\d+\}/.test(n)) addPattern(n, v);
+      else D[n] = v;
+    });
+    PATS.sort((a, b) => b.size - a.size);
+    lower = null;
+    const roots = ['#device', '#toast'].map(s => document.querySelector(s)).filter(Boolean);
+    roots.forEach(walk);
+    const mo = new MutationObserver(recs => recs.forEach(r => {
+      if (r.type === 'childList') r.addedNodes.forEach(walk);
+      else if (r.type === 'characterData') doText(r.target);
+      else if (!r.target.closest(SKIP)) doAttr(r.target, r.attributeName);
+    }));
+    roots.forEach(el => mo.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: SITE_ATTRS }));
+  }
+
+  /* for checking translations from the console: I18N.missing() lists tour text still in Portuguese,
+     I18N.missing(true) the mini-site text seen so far that had no translation */
+  function missing(sitesToo) {
+    if (sitesToo) return [...MISS].filter(k => !Object.values(D).some(v => v[col] === k));
     const out = [];
     ROOTS.forEach(s => document.querySelectorAll(s).forEach(root => {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -489,5 +656,5 @@
 
   translatePage();
   addPicker();
-  window.I18N = { lang, t, fmt, missing, tld: t('.com.br') };
+  window.I18N = { lang, loc, t, fmt, money, site, sites, missing, tld: t('.com.br') };
 })();

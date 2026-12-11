@@ -4,6 +4,7 @@
   'use strict';
   const M = window.M, X = M.x;
   const { $, $$, brl, esc, ic, reduce, restart, focus, prng, pick, vtoast, setKey, dropKey } = M.u;
+  const LOC = window.I18N ? window.I18N.loc : 'pt-BR';
 
   /* ---------- shared helpers (also used by pages2.js and pages3.js) ---------- */
   const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -12,8 +13,8 @@
   const stars = r => `<span class="ux-stars" style="--r:${r}" role="img" aria-label="${String(r).replace('.', ',')} de 5 estrelas"><i>★★★★★</i><i>★★★★★</i></span>`;
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const workDays = (d, n) => { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6) n--; } return x; };
-  const dmy = (d, o) => d.toLocaleDateString('pt-BR', o || { day: 'numeric', month: 'short' }).replace('.', '');
-  const hm = d => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const dmy = (d, o) => d.toLocaleDateString(LOC, o || { day: 'numeric', month: 'short' }).replace('.', '');
+  const hm = d => d.toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
   const shake = el => { if (!el) return; restart(el, 'err'); focus(el); };
   const unerr = root => root.addEventListener('input', e => { if (e.target.classList) e.target.classList.remove('err'); });
   const empty = (icon, title, text, btn) => `<div class="ux-empty" data-a>${ic(icon)}<b>${title}</b><span>${text}</span>${btn || ''}</div>`;

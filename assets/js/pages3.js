@@ -4,6 +4,7 @@
   'use strict';
   const M = window.M, X = M.x, ux = M.ux;
   const { $, $$, brl, brl0, esc, ic, view, cap, reduce, restart, focus, pick, vtoast, setKey, dropKey } = M.u;
+  const LOC = window.I18N ? window.I18N.loc : 'pt-BR';
   const { seg, stars, addDays, dmy, shake, unerr, empty } = ux;
   const WD = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
   const CHECK = '<svg class="ux-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M21 33l7 7 15-16"/></svg>';
@@ -289,7 +290,7 @@
       { n: 'Aulas de dança', d: 'Para a valsa não virar meme.', p: 150, goal: 600, got: 300, k: 'i-music', c: ['#c3a6c9', '#f1e8f3'], q: 1 },
       { n: 'Plantinhas para o apê', d: 'A Pipoca promete não comer (muito).', p: 45, goal: 360, got: 90, k: 'i-leaf', c: ['#8fae7d', '#e7efe1'], q: 1 }
     ];
-    const fmt = () => cap(C.date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+    const fmt = () => cap(C.date().toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
     let gEl = null, gm = null, gi = 0, gq = 1, opener = null;
     const onKey = e => { if (e.key === 'Escape') { gClose(); return true; } };
     function gifts(anim) {
@@ -412,7 +413,7 @@
     const cake = k => `<svg class="lbp-cake" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="92" rx="48" ry="5" fill="#000" opacity=".08"/><path d="M16 50h88v34q-44 10-88 0z" fill="${k.c[0]}"/><rect x="16" y="64" width="88" height="6" fill="${k.c[1]}" opacity=".85"/><path d="M16 46q44-12 88 0v10q-5 6-11 0t-11 0-11 0-11 0-11 0-11 0-11 0-11 0z" fill="${k.c[1]}"/><circle cx="60" cy="34" r="7" fill="#e23b5c"/><path d="M60 27q2-6 8-7" stroke="#3f8f4f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
     const head = (t, sub) => `<header class="lbp-head" data-a><button type="button" class="lbp-back" data-back aria-label="Voltar">${ic('i-chev-l')}</button><div><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</div><span class="lbp-av" aria-hidden="true">${ic('i-cake')}</span></header>`;
     const avg = () => { let s = 0, n = 0; D.forEach((c, i) => { s += c * (i + 1); n += c; }); return { a: s / n, n }; };
-    const f1 = x => x.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const f1 = x => x.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     let ck = 0, sz = 0, rt = 0, kt = 1, rs = 0;
     const dc = new Set([0, 1]);
 
@@ -423,7 +424,11 @@
       $('.lbp-prev', el).innerHTML = `${tp ? `<span class="lbp-topper"><b>${esc(tp)}</b><i></i></span>` : ''}${cake(k)}`;
       $('.lbp-tot b', el).textContent = brl0(tot);
       const when = dt ? dmy(new Date(dt + 'T12:00'), { day: '2-digit', month: '2-digit' }) : '___';
-      $('.lbp-msg', el).innerHTML = `Oi, Mari! Quero encomendar um bolo de <b>${k.n}</b> de <b>${SZ[sz][0]} kg</b> para ${rt ? 'entrega' : 'retirar'} no dia <b>${when}</b>.${tp ? ` Topper: “${esc(tp)}”.` : ''} Total: <b>${brl0(tot)}</b>. ${name ? `Sou ${esc(name)}.` : ''}<small>${ux.hm(new Date())}</small>`;
+      const I = window.I18N;
+      $('.lbp-msg', el).innerHTML = I && I.lang !== 'pt'
+        ? I.fmt('Oi, Mari! Quero encomendar um bolo de <b>{cake}</b> de <b>{kg} kg</b> para {how} no dia <b>{when}</b>.', { cake: esc(I.site(k.n)), kg: SZ[sz][0], how: I.site(rt ? 'entrega' : 'retirar'), when }) +
+          (tp ? ' ' + I.fmt('Topper: “{tp}”.', { tp: esc(tp) }) : '') + ` Total: <b>${brl0(tot)}</b>. ${name ? I.fmt('Sou {name}.', { name: esc(name) }) : ''}<small>${ux.hm(new Date())}</small>`
+        : `Oi, Mari! Quero encomendar um bolo de <b>${k.n}</b> de <b>${SZ[sz][0]} kg</b> para ${rt ? 'entrega' : 'retirar'} no dia <b>${when}</b>.${tp ? ` Topper: “${esc(tp)}”.` : ''} Total: <b>${brl0(tot)}</b>. ${name ? `Sou ${esc(name)}.` : ''}<small>${ux.hm(new Date())}</small>`;
       return tot;
     }
     /* avaliações */
@@ -598,7 +603,7 @@
     const td = (new Date().getDay() + 6) % 7, avgH = SL.reduce((a, x) => a + x[2], 0) / SL.length;
     let wk = 0, pl = 0, since = Date.now() - 72 * 60000, voted = -1, lv = 0, nCard = 1247, sT = 0;
     const ago = () => { const m = Math.max(0, Math.round((Date.now() - since) / 60000)); return m < 1 ? 'agora mesmo' : m < 60 ? `há ${m} min` : `há ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}min`; };
-    const fmtH = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    const fmtH = n => n.toLocaleString(LOC, { maximumFractionDigits: 1 });
     function votes(el) {
       const box = $('.ctp-vote', el), tot = SPOT.reduce((a, x) => a + x[1], 0);
       if (voted < 0) {
